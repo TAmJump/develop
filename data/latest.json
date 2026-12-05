@@ -1,7 +1,7 @@
 {
   "baseDate": "2022-04-01",
-  "fetchDate": "2026-12-04",
-  "fetchTime": "2026-12-04T10:53:56.476Z",
+  "fetchDate": "2026-12-05",
+  "fetchTime": "2026-12-05T03:16:14.975Z",
   "baseValues": {
     "nikkei": 27500,
     "usdjpy": 131,
@@ -11,13 +11,13 @@
   },
   "currentValues": {
     "nikkei": 59944.73,
-    "usdjpy": 161.077,
-    "brent": 90.67,
-    "copper": 5.577,
-    "jgb10y": 5.076,
-    "cnyJpy": 24.116,
-    "steel": 262.9,
-    "lumber": 62.654
+    "usdjpy": 160.706,
+    "brent": 91.63,
+    "copper": 5.677,
+    "jgb10y": 5.022,
+    "cnyJpy": 24.073,
+    "steel": 274.16,
+    "lumber": 62.72
   },
   "history30d": [
     {
@@ -277,12 +277,12 @@
       "date": "2026-11-26",
       "nikkei": 57499.16,
       "usdjpy": 159.215,
-      "brent": 90.67,
-      "copper": 5.577,
-      "jgb10y": 5.076,
+      "brent": 91.63,
+      "copper": 5.677,
+      "jgb10y": 5.022,
       "cnyJpy": 23.889,
-      "steel": 262.9,
-      "lumber": 62.654
+      "steel": 274.16,
+      "lumber": 62.72
     },
     {
       "date": "2026-11-27",
@@ -342,13 +342,13 @@
     {
       "date": "2026-12-04",
       "nikkei": 59944.73,
-      "usdjpy": 161.077,
-      "brent": 90.67,
-      "copper": 5.577,
-      "jgb10y": 5.076,
-      "cnyJpy": 24.116,
-      "steel": 262.9,
-      "lumber": 62.654
+      "usdjpy": 160.935,
+      "brent": 91.63,
+      "copper": 5.676,
+      "jgb10y": 5.022,
+      "cnyJpy": 24.161,
+      "steel": 274.16,
+      "lumber": 62.72
     }
   ],
   "mci": null,
