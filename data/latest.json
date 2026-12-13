@@ -1,7 +1,7 @@
 {
   "baseDate": "2022-04-01",
-  "fetchDate": "2026-12-12",
-  "fetchTime": "2026-12-12T11:41:00.644Z",
+  "fetchDate": "2026-12-13",
+  "fetchTime": "2026-12-13T09:23:55.267Z",
   "baseValues": {
     "nikkei": 27500,
     "usdjpy": 131,
@@ -343,8 +343,8 @@
       "date": "2026-12-11",
       "nikkei": 57564.609,
       "usdjpy": 161.56,
-      "brent": 84.77,
-      "copper": 5.389,
+      "brent": 83.04,
+      "copper": 5.464,
       "jgb10y": 4.883,
       "cnyJpy": 24.19,
       "steel": 251.41,
