@@ -155,7 +155,7 @@ export async function buildNdaPdf(env, o) {
   const s2 = 10.5, l2 = s2 * 1.9;
   const kouTop = y;
   for (const ln of kou) { page.drawText(ln, { x: ML, y: y - s2, size: s2, font, color: INK }); y -= l2; }
-  // 印影：甲の記名（代表取締役 大下 甚）の末尾に重ねて押印
+  // 印影：甲の記名（代表取締役）の末尾に重ねて押印
   const nameLine = kou[kou.length - 1] || "";
   const nameEnd = ML + font.widthOfTextAtSize(nameLine, s2);
   const nameY = y + l2 - s2;

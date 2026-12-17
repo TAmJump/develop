@@ -505,7 +505,7 @@ function mailWrap(title, body) {
 <div style="max-width:600px;margin:0 auto;padding:28px 16px"><div style="background:#faf7f0;border:1px solid #c9bda8">
 <div style="padding:22px 28px;border-bottom:1px solid #c9bda8;font-size:16px;font-weight:600">${title}</div>
 <div style="padding:24px 28px;font-size:14px;line-height:1.9">${body}</div>
-<div style="padding:16px 28px;border-top:1px solid #c9bda8;font-size:12px;color:#8a7c68">株式会社GMS ／ develop.115en.com ／ info@115en.com（担当：大下 甚）</div>
+<div style="padding:16px 28px;border-top:1px solid #c9bda8;font-size:12px;color:#8a7c68">株式会社GMS ／ develop.115en.com ／ info@115en.com</div>
 </div></div></body></html>`;
 }
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -629,7 +629,7 @@ export async function handleNda(req, env, path, m, json, sendMail) {
     const c = await newCode(env, id, "sign");
     const sent = await sendMail(env, {
       to: r.email, subject: `【株式会社GMS】秘密保持契約の確認コード ${c}`,
-      text: `${r.company} ${r.person || r.rep_name} 様\n\n秘密保持契約の締結手続きの確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[r.listing]}\nお心当たりのない場合は、このメールを破棄してください。\n\n株式会社GMS（担当：大下 甚）`,
+      text: `${r.company} ${r.person || r.rep_name} 様\n\n秘密保持契約の締結手続きの確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[r.listing]}\nお心当たりのない場合は、このメールを破棄してください。\n\n株式会社GMS`,
       html: mailWrap("秘密保持契約の確認コード", `${esc(r.company)} ${esc(r.person || r.rep_name)} 様<br><br>締結手続きの確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#C8161D">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[r.listing])}<br><br><span style="color:#8a7c68;font-size:12px">お心当たりのない場合は、このメールを破棄してください。</span>`),
     });
     if (!sent) return json({ error: "mail_failed" }, 502, req);
@@ -746,7 +746,7 @@ export async function handleNda(req, env, path, m, json, sendMail) {
       const c = await newCode(env, nda.id, "renew");
       await sendMail(env, {
         to: email, subject: `【株式会社GMS】解除キー更新の確認コード ${c}`,
-        text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n解除キー更新の確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[listing]}\n文書番号：${nda.doc_no}\n\n株式会社GMS（担当：大下 甚）`,
+        text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n解除キー更新の確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[listing]}\n文書番号：${nda.doc_no}\n\n株式会社GMS`,
         html: mailWrap("解除キー更新の確認コード", `${esc(nda.company)} ${esc(nda.person || nda.rep_name)} 様<br><br>解除キー更新の確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#C8161D">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[listing])}<br>文書番号：${esc(nda.doc_no)}`),
       });
     }
@@ -765,7 +765,7 @@ export async function handleNda(req, env, path, m, json, sendMail) {
     const k = await issueKey(env, nda);
     await sendMail(env, {
       to: email, subject: `【株式会社GMS】解除キーを更新しました（${nda.doc_no}）`,
-      text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n解除キーを更新しました。以前の解除キーは失効しています。\n\n解除キー：${k.key}\n有効期限：${jstDate(k.expires_at)}（日本時間）\n資料：${SITE}/listings/${listing}/\n\n株式会社GMS（担当：大下 甚）`,
+      text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n解除キーを更新しました。以前の解除キーは失効しています。\n\n解除キー：${k.key}\n有効期限：${jstDate(k.expires_at)}（日本時間）\n資料：${SITE}/listings/${listing}/\n\n株式会社GMS`,
     });
     return json({ ok: true, key: k.key, expires_at: k.expires_at }, 200, req);
   }
@@ -840,7 +840,7 @@ export async function handleNdaAdmin(req, env, path, m, json, sendMail) {
     await grant(env, id, listing, act === "approve" ? "承認" : "却下");
     if (act === "approve" && b.notify !== false && nda.status === "締結") await sendMail(env, {
       to: nda.email, subject: `【株式会社GMS】閲覧を承認しました（${LISTINGS[listing]}）`,
-      text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n次の案件の閲覧を承認しました。現在お持ちの解除キーでご覧いただけます。\n\n案件：${LISTINGS[listing]}\n資料：${env.SITE_URL || "https://develop.115en.com"}/listings/${listing}/\n文書番号：${nda.doc_no}\n\n解除キーの有効期限が切れている場合は、資料ページの「解除キーを更新」から更新できます。\n\n株式会社GMS（担当：大下 甚）`,
+      text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n次の案件の閲覧を承認しました。現在お持ちの解除キーでご覧いただけます。\n\n案件：${LISTINGS[listing]}\n資料：${env.SITE_URL || "https://develop.115en.com"}/listings/${listing}/\n文書番号：${nda.doc_no}\n\n解除キーの有効期限が切れている場合は、資料ページの「解除キーを更新」から更新できます。\n\n株式会社GMS`,
     });
     return json({ ok: true }, 200, req);
   }
@@ -873,7 +873,7 @@ export async function handleNdaAdmin(req, env, path, m, json, sendMail) {
     const k = await keyFor(env, { id, listing, email });
     if (b.send) await sendMail(env, {
       to: email, subject: `【株式会社GMS】資料閲覧の解除キー（${LISTINGS[listing]}）`,
-      text: `${clip(b.company, 160)} ${clip(b.person, 80)} 様\n\n資料閲覧の解除キーをお送りします。\n\n${k.key ? "解除キー：" + k.key : "解除キー：お手持ちの解除キー（末尾 " + k.key_tail + "）をそのままご利用ください。"}\n有効期限：${jstDate(k.expires_at)}（日本時間）\n資料：${env.SITE_URL || "https://develop.115en.com"}/listings/${listing}/\n\n解除キーは第三者に転送しないでください。有効期限後は、資料ページの「解除キーを更新」から更新できます。\n\n株式会社GMS（担当：大下 甚）`,
+      text: `${clip(b.company, 160)} ${clip(b.person, 80)} 様\n\n資料閲覧の解除キーをお送りします。\n\n${k.key ? "解除キー：" + k.key : "解除キー：お手持ちの解除キー（末尾 " + k.key_tail + "）をそのままご利用ください。"}\n有効期限：${jstDate(k.expires_at)}（日本時間）\n資料：${env.SITE_URL || "https://develop.115en.com"}/listings/${listing}/\n\n解除キーは第三者に転送しないでください。有効期限後は、資料ページの「解除キーを更新」から更新できます。\n\n株式会社GMS`,
     });
     return json({ ok: true, id, key: k.key, key_tail: k.key_tail, reused: !!k.reused, expires_at: k.expires_at }, 200, req);
   }
