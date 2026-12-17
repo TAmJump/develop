@@ -25,7 +25,7 @@ var MA = (function () {
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn a" href="/register.html?return=' + b + '">会員登録（無料）</a><a class="btn o" href="/login.html?return=' + b + '">ログイン</a></div></div>';
   }
   var ERR = { missing: "未入力の必須項目があります", bad_corporate_no: "法人番号が正しくありません（13桁）", consent_required: "確認事項にチェックしてください", too_many: "登録の上限に達しています", locked: "審査が進んでいるため変更できません。お問い合わせください", bad_type: "PDF・CSV・Excel・JPG・PNGのみ", too_large: "1ファイル4MBまで", login_required: "ログインが必要です", email_unverified: "メールアドレスの確認が済んでいません。届いた確認メールのリンクを開いてください", buyer_required: "先に買い手の登録が必要です", not_configured: "法人番号の照会は準備中です。手で入力してください", not_found: "該当する法人が見つかりません", nta_error: "国税庁の照会に失敗しました。時間をおいて再度お試しください", nta_unreachable: "国税庁の照会に失敗しました。時間をおいて再度お試しください" };
-  function err(j) { return ERR[j.error] || "送信できませんでした（" + (j.error || j._status) + "）"; }
+  function err(j) { if (j.error === "too_large" && j.max_mb) return "1ファイル" + j.max_mb + "MBまで"; return ERR[j.error] || "送信できませんでした（" + (j.error || j._status) + "）"; }
   function card(x) {
     return '<a class="card rv in" href="/ma/deal.html?id=' + encodeURIComponent(x.id) + '"><div style="display:flex;gap:6px;flex-wrap:wrap">' + (x.demo ? '<span class="demo">DEMO</span>' : "") + '<span class="tag">' + esc(x.deal) + '</span>' + (x.mode === "QUICK EXIT" ? '<span class="tag k">QUICK EXIT</span>' : "") + "</div>" +
       "<h3>" + esc(x.industry) + "｜" + esc(x.pref) + "</h3><p>" + esc(x.summary) + '</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="chip">売上 <b>' + esc(x.sales) + '</b></span><span class="chip">営業利益 <b>' + esc(x.profit) + '</b></span><span class="chip">希望 <b>' + esc(x.price) + "</b></span></div>" +

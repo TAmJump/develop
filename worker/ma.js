@@ -219,7 +219,9 @@ export async function handleMa(req, env, path, m, json, sendMail) {
     if (!DOC_TYPES[mime]) return json({ error: "bad_type" }, 422, req);
     const data = String(b.data || "").replace(/^data:[^,]*,/, "");
     const size = Math.floor(data.length * 3 / 4);
-    if (!data || size > DOC_MAX) return json({ error: "too_large" }, 413, req);
+    // D1 は1行2MBまで（base64で膨らむため実質1.4MB）。R2 があれば 4MB まで
+    const max = env.MA_DOCS ? DOC_MAX : 1400 * 1024;
+    if (!data || size > max) return json({ error: "too_large", max_mb: Math.round(max / 104857.6) / 10 }, 413, req);
     const c = await env.DB.prepare("SELECT COUNT(*) c FROM ma_docs WHERE listing_id=?").bind(lid).first();
     if (c && c.c >= 10) return json({ error: "too_many" }, 429, req);
     const bin = Uint8Array.from(atob(data), (ch) => ch.charCodeAt(0));
