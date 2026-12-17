@@ -31,10 +31,10 @@ const SRC = {
 const BASE_ALT = { lumber: ['LBS%3DF', 'LB%3DF'] };
 const WEIGHTS = { usdjpy: 0.27, copper: 0.18, steel: 0.15, brent: 0.12, nikkei: 0.10, lumber: 0.08, cnyJpy: 0.06, jgb10y: 0.04 };
 
-function get(url, asText) {
+function get(url, asText, tmo) {
   return new Promise((resolve, reject) => {
     const req = https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', Accept: asText ? 'text/csv,*/*' : 'application/json' } }, (res) => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) { res.resume(); return resolve(get(new URL(res.headers.location, url).toString(), asText)); }
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) { res.resume(); return resolve(get(new URL(res.headers.location, url).toString(), asText, tmo)); }
       let data = '';
       res.setEncoding('utf8');
       res.on('data', (c) => (data += c));
@@ -45,7 +45,7 @@ function get(url, asText) {
       });
     });
     req.on('error', reject);
-    req.setTimeout(20000, () => { req.destroy(); reject(new Error('timeout')); });
+    req.setTimeout(tmo || 20000, () => { req.destroy(); reject(new Error('timeout')); });
   });
 }
 
@@ -100,6 +100,20 @@ async function jgb() {
   return { current: hist[hist.length - 1].value, hist: hist.slice(-60), base: on.length ? on[on.length - 1].value : null };
 }
 
+// 木材の代わり：米国 生産者物価指数「木材・木製品」（FRED WPU081・月次）
+async function fred(id) {
+  for (const u of [`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`, `https://fred.stlouisfed.org/series/${id}/downloaddata/${id}.csv`]) {
+    try {
+      const t = await get(u, true, 60000);
+      const rows = t.split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((c) => c.length >= 2 && isFinite(parseFloat(c[1]))).map((c) => ({ date: c[0], value: parseFloat(c[1]) }));
+      if (!rows.length) continue;
+      const on = rows.filter((r) => r.date <= BASE_DATE);
+      return { current: rows[rows.length - 1].value, hist: rows.slice(-6), base: on.length ? on[on.length - 1].value : null, asOf: rows[rows.length - 1].date };
+    } catch (e) { console.log('    FRED', u, e.message); }
+  }
+  return null;
+}
+
 function mciV2(cur, base) {
   const cap = (x, c) => Math.max(1 - c, Math.min(1 + c, x));
   let s = 0;
@@ -129,6 +143,11 @@ async function main() {
     if (b == null) { console.log(`  ${k}: no base for ${sym}`); b = ex.baseValues?.[k]; }
     current[k] = got.current; hist[k] = got.hist; sources[k] = sym; baseValues[k] = b; status[k] = sym === list[0] ? 'live' : 'fallback';
     console.log(`  ${k}: ${got.current} (${decodeURIComponent(sym)}, base ${b})`);
+  }
+
+  if (baseValues.lumber == null) {
+    const lw = await fred('WPU081');
+    if (lw && lw.base != null) { current.lumber = lw.current; hist.lumber = lw.hist; sources.lumber = 'FRED-WPU081'; baseValues.lumber = lw.base; status.lumber = 'fallback'; console.log(`  lumber: ${lw.current} (WPU081 ${lw.asOf}, base ${lw.base})`); }
   }
 
   const j = await jgb();
