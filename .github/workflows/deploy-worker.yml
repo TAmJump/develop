@@ -22,7 +22,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: b9de28abfd009bbf696ceec4da62c5b8
         run: |
-          npx -y wrangler@4 r2 bucket create develop-ma-docs >/dev/null 2>&1 || true
+          npx -y wrangler@4 r2 bucket create develop-ma-docs 2>&1 | grep -iE "error|already|created|code" | head -5 || true
           if npx -y wrangler@4 r2 bucket list 2>/dev/null | grep -q "develop-ma-docs"; then
             printf '\n[[r2_buckets]]\nbinding = "MA_DOCS"\nbucket_name = "develop-ma-docs"\n' >> wrangler.toml
             echo "R2 MA_DOCS bound"
