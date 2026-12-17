@@ -11,7 +11,7 @@
  *   copper : HG=F（銅先物 USD/lb）
  *   cnyJpy : CNYJPY=X
  *   steel  : HRC=F（米国 熱延コイル先物 USD/t）→ 取れなければ NUE（鉄鋼株）
- *   lumber : LBR=F（木材先物）→ LB=F → WOOD（木材ETF）
+ *   lumber : 米国 生産者物価指数「木材・木製品」（FRED: WPU081、月次）
  *   jgb10y : 財務省「国債金利情報」10年（日本国債）→ 取れなければ前日の値を維持
  */
 const fs = require('fs');
@@ -26,10 +26,7 @@ const SRC = {
   copper: ['HG%3DF'],
   cnyJpy: ['CNYJPY%3DX'],
   steel: ['HRC%3DF', 'NUE'],
-  lumber: ['LBR%3DF', 'LB%3DF', 'WOOD'],
 };
-// 取得元に基準日の値が無いとき（LBR=F は2022年8月上場）に基準値を借りる同種の取得元
-const BASE_ALT = { lumber: ['LB%3DF'] };
 const WEIGHTS = { usdjpy: 0.27, copper: 0.18, steel: 0.15, brent: 0.12, nikkei: 0.10, lumber: 0.08, cnyJpy: 0.06, jgb10y: 0.04 };
 
 function get(url, asText) {
@@ -101,6 +98,17 @@ async function jgb() {
   return { current: hist[hist.length - 1].value, hist: hist.slice(-60), base: on.length ? on[on.length - 1].value : null };
 }
 
+// FRED（米セントルイス連銀）の月次系列 CSV: DATE,VALUE
+async function fred(id) {
+  try {
+    const t = await get(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`, true);
+    const rows = t.split(/\r?\n/).slice(1).map((l) => l.split(',')).filter((c) => c.length >= 2 && isFinite(parseFloat(c[1]))).map((c) => ({ date: c[0], value: parseFloat(c[1]) }));
+    if (!rows.length) return null;
+    const on = rows.filter((r) => r.date <= BASE_DATE);
+    return { current: rows[rows.length - 1].value, hist: rows.slice(-6), base: on.length ? on[on.length - 1].value : null, asOf: rows[rows.length - 1].date };
+  } catch (e) { console.log('    FRED', id, e.message); return null; }
+}
+
 function mciV2(cur, base) {
   const cap = (x, c) => Math.max(1 - c, Math.min(1 + c, x));
   let s = 0;
@@ -126,11 +134,15 @@ async function main() {
       console.log(`  ${k}: kept ${current[k]}`); continue;
     }
     let b = (exSym[k] === sym && ex.baseValues?.[k]) ? ex.baseValues[k] : await baseOf(sym);
-    for (const alt of (b == null ? BASE_ALT[k] || [] : [])) { b = await baseOf(alt); if (b != null) { console.log(`  ${k}: base from ${decodeURIComponent(alt)}`); break; } }
     if (b == null) { console.log(`  ${k}: no base for ${sym}`); b = ex.baseValues?.[k]; }
     current[k] = got.current; hist[k] = got.hist; sources[k] = sym; baseValues[k] = b; status[k] = sym === list[0] ? 'live' : 'fallback';
     console.log(`  ${k}: ${got.current} (${decodeURIComponent(sym)}, base ${b})`);
   }
+
+  const lw = await fred('WPU081');
+  if (lw && lw.base != null) { current.lumber = lw.current; hist.lumber = lw.hist; sources.lumber = 'FRED-WPU081'; baseValues.lumber = lw.base; status.lumber = 'live'; }
+  else { const keep = exSym.lumber === 'FRED-WPU081'; current.lumber = keep ? ex.currentValues?.lumber : null; hist.lumber = []; sources.lumber = keep ? 'FRED-WPU081' : null; baseValues.lumber = keep ? ex.baseValues?.lumber : null; status.lumber = 'kept'; }
+  console.log(`  lumber: ${current.lumber} (WPU081 ${lw ? lw.asOf : '-'}, base ${baseValues.lumber})`);
 
   const j = await jgb();
   if (j) { current.jgb10y = j.current; hist.jgb10y = j.hist; sources.jgb10y = 'MOF-JGB10Y'; baseValues.jgb10y = j.base ?? (exSym.jgb10y === 'MOF-JGB10Y' ? ex.baseValues?.jgb10y : null); status.jgb10y = 'live'; }
