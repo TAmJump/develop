@@ -1,7 +1,7 @@
 /* GMS DEVELOP — site design (2026-12 renewal)
    Fonts follow 115en.com: Archivo (latin) + Zen Kaku Gothic New (japanese) */
 :root{
-  --bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;--soft:#f6f6f4;--accent:#ff500b;--accent-ink:#c93c00;
+  --bg:#fff;--ink:#111;--muted:#6b6b6b;--line:#e3e3e3;--soft:#f6f6f4;--accent:#C8161D;--accent-ink:#9e1016;
   --en:"Archivo","Helvetica Neue",Arial,sans-serif;
   --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --f:"Archivo","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
@@ -69,7 +69,7 @@ img{max-width:100%;display:block}
 .mcicard .t{display:flex;justify-content:space-between;align-items:center;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.14em}
 .mcicard .t .live{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}
 .mcicard .t .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,80,11,.5)}100%{box-shadow:0 0 0 10px rgba(255,80,11,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,22,29,.5)}100%{box-shadow:0 0 0 10px rgba(200,22,29,0)}}
 .mcicard .v{font-family:var(--en);font-weight:800;font-size:clamp(56px,8vw,92px);line-height:1;letter-spacing:-.04em;margin:14px 0 4px}
 .mcicard .p{font-family:var(--en);font-weight:700;font-size:20px;color:var(--accent)}
 .mcicard .d{font-size:13px;color:var(--muted);margin:6px 0 12px}
@@ -100,7 +100,7 @@ img{max-width:100%;display:block}
 .yr .val small{font-family:var(--jp);font-weight:700;font-size:12px;margin-left:2px}
 .yr .bar{margin-top:8px;border-radius:10px 10px 0 0;background:var(--ink);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
 .yr.now .bar{background:var(--accent)}
-.yr.fut .bar{background:repeating-linear-gradient(-45deg,#fff 0 6px,#ffd2bf 6px 12px);border:2px dashed var(--accent);border-bottom:0}
+.yr.fut .bar{background:repeating-linear-gradient(-45deg,#fff 0 6px,#f2c3c5 6px 12px);border:2px dashed var(--accent);border-bottom:0}
 .yr .y{font-family:var(--en);font-weight:800;font-size:18px;border-top:3px solid var(--ink);padding-top:8px;margin-top:0}
 .yr.now .y{color:var(--accent)}
 .yr .y small{display:block;font-family:var(--jp);font-weight:500;font-size:11px;color:var(--muted);line-height:1.4}
@@ -222,13 +222,13 @@ details.qa p{margin:10px 0 0;color:var(--muted);font-size:14px}
 .fm .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
 .fm .chk input{width:auto;margin-top:5px}
 .msg{padding:14px 16px;border-radius:12px;font-size:14px;margin:14px 0}
-.msg.ok{background:#fff3ec;border:2px solid var(--accent)}
+.msg.ok{background:#fdeeee;border:2px solid var(--accent)}
 .msg.ng{background:#fdeeee;border:2px solid #c0392b}
 .demo{display:inline-block;font-family:var(--en);font-weight:800;font-size:11px;letter-spacing:.12em;background:var(--ink);color:#fff;border-radius:6px;padding:2px 8px}
 
 /* print gate modal */
 #xg{position:fixed;inset:0;z-index:99999;background:rgba(17,17,17,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:var(--f)}
-#xg .bx{background:#fff;border:2px solid #111;border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:10px 10px 0 #ff500b}
+#xg .bx{background:#fff;border:2px solid #111;border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:10px 10px 0 #C8161D}
 #xg h3{margin:0 0 8px;font-size:20px}
 #xg p{margin:0 0 18px;font-size:14px;color:#555;line-height:1.8}
 #xg .r{display:flex;gap:8px;flex-wrap:wrap}

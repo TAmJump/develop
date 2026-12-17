@@ -28,6 +28,8 @@ const SRC = {
   steel: ['HRC%3DF', 'NUE'],
   lumber: ['LBR%3DF', 'LB%3DF', 'WOOD'],
 };
+// 取得元に基準日の値が無いとき（LBR=F は2022年8月上場）に基準値を借りる同種の取得元
+const BASE_ALT = { lumber: ['LB%3DF'] };
 const WEIGHTS = { usdjpy: 0.27, copper: 0.18, steel: 0.15, brent: 0.12, nikkei: 0.10, lumber: 0.08, cnyJpy: 0.06, jgb10y: 0.04 };
 
 function get(url, asText) {
@@ -124,6 +126,7 @@ async function main() {
       console.log(`  ${k}: kept ${current[k]}`); continue;
     }
     let b = (exSym[k] === sym && ex.baseValues?.[k]) ? ex.baseValues[k] : await baseOf(sym);
+    for (const alt of (b == null ? BASE_ALT[k] || [] : [])) { b = await baseOf(alt); if (b != null) { console.log(`  ${k}: base from ${decodeURIComponent(alt)}`); break; } }
     if (b == null) { console.log(`  ${k}: no base for ${sym}`); b = ex.baseValues?.[k]; }
     current[k] = got.current; hist[k] = got.hist; sources[k] = sym; baseValues[k] = b; status[k] = sym === list[0] ? 'live' : 'fallback';
     console.log(`  ${k}: ${got.current} (${decodeURIComponent(sym)}, base ${b})`);

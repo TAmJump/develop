@@ -29,7 +29,7 @@
 <div class="d">2022年4月を1.000として、建築費を動かす8つの市場データから毎日計算。<span id="mciD"></span></div>
 <div id="mciS"></div>
 <div class="chips" id="mciC"></div></a>
-</div><svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#ff500b" stroke-width="3" points="0,40 760,40 790,40 808,6 830,58 846,24 860,40 1200,40"/></svg></section>
+</div><svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#C8161D" stroke-width="3" points="0,40 760,40 790,40 808,6 830,58 846,24 860,40 1200,40"/></svg></section>
 
 <section class="sec" id="price"><div class="wrap">
 <div class="eh rv"><span class="num">01 — PRICE</span><h2>PRICE<br>CHANGES.</h2><p>MCIの8指標（為替・銅・鉄鋼・原油・木材・金利ほか）が効くモノの値段。2000年から、いま、2030年の試算まで。</p></div>
@@ -90,6 +90,6 @@ MCI.load().then(function(m){var v=m.mci,p=(v-1)*100;
 document.getElementById('mciV').textContent=v.toFixed(3);
 document.getElementById('mciP').textContent=(p>=0?'+':'')+p.toFixed(1)+'%（2022年4月比）';
 document.getElementById('mciD').textContent=' 更新 '+m.date;
-document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#ff500b');
+document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#C8161D');
 var c='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;c+='<span class="chip">'+k+' <b class="'+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</b></span>'});document.getElementById('mciC').innerHTML=c;}).catch(function(){});
 </script><script src="/js/prices.js?v=20261217a"></script><script>PRICES.mount(document.getElementById("prices"))</script><script src="/js/listing-status.js"></script></body></html>
