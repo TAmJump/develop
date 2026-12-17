@@ -16,19 +16,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm ci
         working-directory: worker
-      - name: M&A資料用の保存先（R2）を用意して接続
-        working-directory: worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: b9de28abfd009bbf696ceec4da62c5b8
-        run: |
-          npx -y wrangler@4 r2 bucket create develop-ma-docs 2>&1 | grep -iE "error|already|created|code" | head -5 || true
-          if npx -y wrangler@4 r2 bucket list 2>/dev/null | grep -q "develop-ma-docs"; then
-            printf '\n[[r2_buckets]]\nbinding = "MA_DOCS"\nbucket_name = "develop-ma-docs"\n' >> wrangler.toml
-            echo "R2 MA_DOCS bound"
-          else
-            echo "::warning::R2 bucket not available - M&A docs stay in D1"
-          fi
       - name: Deploy develop-api
         uses: cloudflare/wrangler-action@v3
         with:

@@ -63,6 +63,7 @@ async function ensure(env) {
     "CREATE INDEX IF NOT EXISTS ma_listings_status ON ma_listings(status)",
     `CREATE TABLE IF NOT EXISTS ma_docs (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, member_id TEXT, name TEXT, mime TEXT, size INTEGER, sha256 TEXT, data TEXT, created_at TEXT)`,
     "CREATE INDEX IF NOT EXISTS ma_docs_listing ON ma_docs(listing_id)",
+    `CREATE TABLE IF NOT EXISTS ma_doc_chunks (doc_id TEXT NOT NULL, seq INTEGER NOT NULL, data TEXT, PRIMARY KEY (doc_id, seq))`,
     `CREATE TABLE IF NOT EXISTS ma_buyers (id TEXT PRIMARY KEY, member_id TEXT UNIQUE, member_email TEXT, status TEXT NOT NULL, kind TEXT, org_name TEXT, corporate_no TEXT,
       contact_name TEXT, phone TEXT, budget TEXT, industries TEXT, prefs TEXT, purpose TEXT, funding TEXT, notes TEXT, review_note TEXT, consent_at TEXT, created_at TEXT, updated_at TEXT)`,
     `CREATE TABLE IF NOT EXISTS ma_requests (id TEXT PRIMARY KEY, listing_id TEXT NOT NULL, member_id TEXT, buyer_id TEXT, message TEXT, status TEXT NOT NULL, review_note TEXT, created_at TEXT, updated_at TEXT, UNIQUE(listing_id, member_id))`,
@@ -219,23 +220,19 @@ export async function handleMa(req, env, path, m, json, sendMail) {
     if (!DOC_TYPES[mime]) return json({ error: "bad_type" }, 422, req);
     const data = String(b.data || "").replace(/^data:[^,]*,/, "");
     const size = Math.floor(data.length * 3 / 4);
-    // D1 は1行2MBまで（base64で膨らむため実質1.4MB）。R2 があれば 4MB まで
-    const max = env.MA_DOCS ? DOC_MAX : 1400 * 1024;
-    if (!data || size > max) return json({ error: "too_large", max_mb: Math.round(max / 104857.6) / 10 }, 413, req);
+    if (!data || size > DOC_MAX) return json({ error: "too_large" }, 413, req);
     const c = await env.DB.prepare("SELECT COUNT(*) c FROM ma_docs WHERE listing_id=?").bind(lid).first();
     if (c && c.c >= 10) return json({ error: "too_many" }, 429, req);
     const bin = Uint8Array.from(atob(data), (ch) => ch.charCodeAt(0));
     const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bin))].map((x) => x.toString(16).padStart(2, "0")).join("");
     const id = gid("DOC");
-    // 専用ストレージ（R2: MA_DOCS）があればそこへ。無ければ D1 に保存
-    let stored = data;
-    if (env.MA_DOCS) {
-      const key = `ma/${lid}/${id}`;
-      await env.MA_DOCS.put(key, bin, { httpMetadata: { contentType: mime }, customMetadata: { sha256: h, listing: lid } });
-      stored = "r2:" + key;
-    }
-    await env.DB.prepare("INSERT INTO ma_docs (id,listing_id,member_id,name,mime,size,sha256,data,created_at) VALUES (?,?,?,?,?,?,?,?,?)")
-      .bind(id, lid, u.id, S(b.name, 120), mime, bin.length, h, stored, now()).run();
+    // D1 は1行2MBまでなので、base64 を約1MBずつに分けて ma_doc_chunks に保存する（無料枠のみで運用）
+    const CH = 1000000, parts = [];
+    for (let i = 0; i < data.length; i += CH) parts.push(data.slice(i, i + CH));
+    const st = [env.DB.prepare("INSERT INTO ma_docs (id,listing_id,member_id,name,mime,size,sha256,data,created_at) VALUES (?,?,?,?,?,?,?,?,?)")
+      .bind(id, lid, u.id, S(b.name, 120), mime, bin.length, h, "chunks:" + parts.length, now())];
+    parts.forEach((pt, i) => st.push(env.DB.prepare("INSERT INTO ma_doc_chunks (doc_id,seq,data) VALUES (?,?,?)").bind(id, i, pt)));
+    await env.DB.batch(st);
     await log(env, u.email, "doc_upload", lid, S(b.name, 120));
     return json({ ok: true, id, sha256: h }, 200, req);
   }
@@ -308,13 +305,12 @@ export async function handleMaAdmin(req, env, path, m, json) {
     const id = new URL(req.url).searchParams.get("id") || "";
     const r = await env.DB.prepare("SELECT name,mime,data FROM ma_docs WHERE id=?").bind(id).first();
     if (!r) return new Response("not found", { status: 404 });
-    let bin;
-    if (String(r.data).startsWith("r2:")) {
-      if (!env.MA_DOCS) return new Response("storage not bound", { status: 503 });
-      const o = await env.MA_DOCS.get(String(r.data).slice(3));
-      if (!o) return new Response("not found", { status: 404 });
-      bin = new Uint8Array(await o.arrayBuffer());
-    } else bin = Uint8Array.from(atob(r.data), (ch) => ch.charCodeAt(0));
+    let b64 = r.data;
+    if (String(r.data).startsWith("chunks:")) {
+      const cs = await env.DB.prepare("SELECT data FROM ma_doc_chunks WHERE doc_id=? ORDER BY seq").bind(id).all();
+      b64 = (cs.results || []).map((x) => x.data).join("");
+    }
+    const bin = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
     await log(env, "admin", "doc_view", id, r.name);
     return new Response(bin, { headers: { "Content-Type": r.mime, "Content-Disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(r.name || id), "Cache-Control": "no-store" } });
   }
