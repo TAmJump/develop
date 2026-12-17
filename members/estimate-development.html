@@ -66,19 +66,17 @@
         }
     </style>
 <link rel="stylesheet" href="/css/fonts.css?v=20261217a">
+<link rel="stylesheet" href="/css/tools-skin.css?v=20261217c">
 </head>
 <body>
-    <header id="siteHeader">
-        <a href="../index.html" class="header-logo"><span style="font-weight:700;letter-spacing:.04em">株式会社GMS</span></a>
-        <nav class="header-nav">
-            <a href="../index.html">トップ</a>
-            <a href="../listings/">案件一覧</a>
-            <a href="../members/index.html">ツール</a>
-            <a href="../guide/">ご利用ガイド</a>
-            <a href="../contact/">お問い合わせ</a>
-            <a href="#" onclick="logoutUser();return false;" class="nav-cta" style="font-size:11px;">ログアウト</a>
-        </nav>
-    </header>
+    <header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html">MCI</a><a href="/service.html" class="on">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+
 
     <div class="page-header">
         <span class="member-badge">DEVELOPMENT × FINANCIAL DESIGN</span>
@@ -116,18 +114,15 @@
         </div>
     </div>
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand"><p style="font-weight:700">株式会社GMS</p></div>
-            <div class="footer-links">
-                <div class="footer-col"><h4>Tools</h4><a href="service-development.html">開発シミュレーター</a><a href="service-equipment.html">什器備品選定</a><a href="estimate-development.html">詳細見積</a><a href="scheme-structure.html">スキーム構造設計</a></div>
-                <div class="footer-col"><h4>Account</h4><a href="../members/index.html">ツール</a><a href="../register.html">会員登録（無料）</a></div>
-                <div class="footer-col"><h4>Support</h4><a href="../contact/">お問合せ</a><a href="../index.html">トップページ</a></div>
-                <div class="footer-col"><h4>Legal</h4><a href="../privacy.html">Privacy Policy</a><a href="../company/">会社概要</a></div>
-            </div>
-        </div>
-        <div class="footer-bottom"><p class="footer-copy">&copy; 2026 株式会社GMS All Rights Reserved.</p></div>
-    </footer>
+    <footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+
 
     <script>
         const _h=document.getElementById('siteHeader');
@@ -210,6 +205,7 @@
                     <div class="data-row"><span class="label">延床面積</span><span class="value">${(inp.gfa_m2||0).toLocaleString()} ㎡</span></div>
                     <div class="data-row"><span class="label">用途係数 / 指数</span><span class="value">×${inp.useFactor||1.25} / ×${inp.indexFactor||1.10}</span></div>
                     ${comp.marketIndex?.enabled?`<div class="data-row"><span class="label">MCI（市場連動指数）</span><span class="value" style="color:var(--primary)">MCI ${(1+(comp.marketIndex.mci-1)*(comp.marketIndex.smoothing||0.6)).toFixed(4)} ／ Building ×${(1+(comp.marketIndex.building-1)*(comp.marketIndex.smoothing||0.6)).toFixed(3)} ／ MEP ×${(1+(comp.marketIndex.mep-1)*(comp.marketIndex.smoothing||0.6)).toFixed(3)}</span></div>`:''}</div>
+                <details class="more"><summary><span>見積の詳細<small>土地・仕入／建築費の内訳／その他費用／開発作業／収支</small></span></summary><div class="in">
                 <div class="card"><h2><span class="icon">2</span> 土地・仕入</h2>
                     <div class="data-row"><span class="label">土地形態</span><span class="value">${landMode}</span></div>
                     ${land.mode==='purchase'?`<div class="data-row"><span class="label">土地仕入価格</span><span class="value">${yenShort(land.land_price||0)}</span></div>`:`<div class="data-row"><span class="label">月額地代</span><span class="value">${yenShort(land.ground_rent_month||0)}/月</span></div>`}
@@ -225,6 +221,7 @@
                 <div class="card"><h2><span class="icon">6</span> 収支</h2>
                     <div class="data-row"><span class="label">年間収入</span><span class="value">${yenShort(comp.summary?.incomeY||0)}</span></div>
                     <div class="data-row highlight"><span class="label">年間NOI</span><span class="value">${yenShort(comp.summary?.noiY||0)}</span></div></div>
+                </div></details>
             </div>
             <div class="summary-sidebar">
                 <div class="summary-card">
@@ -934,5 +931,8 @@
     <script src="../js/plan-gate.js"></script>
 <script>document.body.classList.add('auth-ready');if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});handlePaymentSuccess();</script>
 <script src="/js/admin-bar.js"></script>
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+function t(){var u=null;try{u=localStorage.getItem('tamj_session')||localStorage.getItem('tamj_admin')==='1'}catch(e){}document.querySelectorAll('header.sh [data-auth],.mnav [data-auth]').forEach(function(el){el.style.display=(el.dataset.auth==='logged-in')===!!u?'':'none'})}t();})();</script>
+<script src="/js/header-auth.js"></script>
 </body>
 </html>

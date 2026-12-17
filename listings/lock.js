@@ -25,19 +25,19 @@
     "#nda-gate h2{font-family:'Noto Serif JP',serif;font-size:19px;margin:10px 0 4px;font-weight:600}" +
     "#nda-gate p{font-size:12.5px;color:#6e6354;margin:0 0 16px}" +
     "#nda-gate input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #c9bda8;border-radius:6px;font-size:14px}" +
-    "#nda-gate button{width:100%;margin-top:10px;padding:10px;border:1px solid #9b6339;background:#9b6339;color:#fff;border-radius:6px;cursor:pointer;font-size:14px}" +
+    "#nda-gate button{width:100%;margin-top:10px;padding:10px;border:1px solid #C8161D;background:#C8161D;color:#fff;border-radius:6px;cursor:pointer;font-size:14px}" +
     "#nda-gate .er{color:#b52d2d;font-size:12px;height:16px;margin:8px 0 0}" +
     "#nda-gate .ft{font-size:11px;color:#8a7c68;margin:12px 0 0}" +
     ".nda-bar .nda-cta{display:inline-block;margin:8px 12px 2px 0;padding:10px 20px;background:#D2553F;color:#fff!important;text-decoration:none!important;border-radius:6px;font-weight:700;font-size:14.5px;letter-spacing:.5px}" +
     ".nda-bar .nda-cta:hover{background:#B8452F}" +
     ".nda-bar .nda-sub{font-size:12.5px;margin-right:10px}" +
     ".nda-bar .nda-nav{display:inline-flex;gap:6px;margin-right:6px}" +
-    ".nda-bar .nda-nav a{display:inline-block;padding:4px 11px;border:1px solid #c9bda8;border-radius:99px;background:#fff;color:#7e4e2d;text-decoration:none;font-size:12px;white-space:nowrap}" +
-    ".nda-bar .nda-nav a:hover{border-color:#9b6339}" +
-    ".nda-bar{position:sticky;top:0;z-index:9000;background:#f3e7dd;border-bottom:1px solid #c9bda8;padding:8px 20px;font:12.5px/1.6 -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;color:#7e4e2d;display:flex;gap:10px;align-items:center;flex-wrap:wrap}" +
+    ".nda-bar .nda-nav a{display:inline-block;padding:4px 11px;border:1px solid #c9bda8;border-radius:99px;background:#fff;color:#9e1016;text-decoration:none;font-size:12px;white-space:nowrap}" +
+    ".nda-bar .nda-nav a:hover{border-color:#C8161D}" +
+    ".nda-bar{position:sticky;top:0;z-index:9000;background:#f3e7dd;border-bottom:1px solid #c9bda8;padding:8px 20px;font:12.5px/1.6 -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif;color:#9e1016;display:flex;gap:10px;align-items:center;flex-wrap:wrap}" +
     ".nda-bar.ok{background:#e7efec;border-color:#9ec3bc;color:#2e7d78}" +
     ".nda-bar input{border:1px solid #c9bda8;border-radius:6px;padding:5px 9px;font-size:12.5px}" +
-    ".nda-bar button{border:1px solid #9b6339;background:#9b6339;color:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;cursor:pointer}" +
+    ".nda-bar button{border:1px solid #C8161D;background:#C8161D;color:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;cursor:pointer}" +
     ".nda-bar a{color:inherit}" +
     ".nda-wm{position:fixed;inset:0;z-index:8000;pointer-events:none;opacity:.09;overflow:hidden}" +
     ".nda-wm span{position:absolute;font:600 15px/1 'Noto Sans JP',sans-serif;color:#1a1815;white-space:nowrap;transform:rotate(-30deg)}" +
@@ -47,7 +47,7 @@
     "#nda-loading{position:fixed;inset:0;z-index:9998;background:rgba(244,239,230,.92);display:flex;align-items:center;justify-content:center;font:14px -apple-system,'Noto Sans JP',sans-serif;color:#6e6354}" +
     "@media print{body:not(.nda-print-ok){display:none!important}.nda-bar,#tamj-admin-bar,#nda-loading{display:none!important}.nda-wm{opacity:.07!important}}" +
     ".nda-pm{display:none}" +
-    "@media print{.nda-pm{display:block;position:fixed;left:0;right:0;z-index:9500;font:9px/1.5 'Noto Sans JP',sans-serif;color:#7e4e2d;text-align:center;background:#fff;padding:3px 0}.nda-pm.t{top:0;border-bottom:1px solid #c9bda8}.nda-pm.b{bottom:0;border-top:1px solid #c9bda8}}";
+    "@media print{.nda-pm{display:block;position:fixed;left:0;right:0;z-index:9500;font:9px/1.5 'Noto Sans JP',sans-serif;color:#9e1016;text-align:center;background:#fff;padding:3px 0}.nda-pm.t{top:0;border-bottom:1px solid #c9bda8}.nda-pm.b{bottom:0;border-top:1px solid #c9bda8}}";
   document.head.appendChild(css);
 
   function $(i) { return document.getElementById(i); }

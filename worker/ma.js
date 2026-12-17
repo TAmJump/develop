@@ -139,6 +139,24 @@ export async function handleMa(req, env, path, m, json, sendMail) {
   if (!u) return json({ error: "login_required" }, 401, req);
   if (!u.email_verified) return json({ error: "email_unverified" }, 403, req);
 
+  // 法人番号 → 商号・所在地（国税庁 法人番号システム Web-API Ver.4）
+  if (m === "GET" && path === "/api/ma/corp") {
+    const no = (new URL(req.url).searchParams.get("number") || "").replace(/\D/g, "");
+    if (!corpNoOk(no)) return json({ error: "bad_corporate_no" }, 422, req);
+    if (!env.NTA_APP_ID) return json({ error: "not_configured" }, 503, req);
+    try {
+      const r = await fetch(`https://api.houjin-bangou.nta.go.jp/4/num?id=${encodeURIComponent(env.NTA_APP_ID)}&number=${no}&type=12&history=0`, { cf: { cacheTtl: 86400 } });
+      if (!r.ok) return json({ error: "nta_error", status: r.status }, 502, req);
+      const x = await r.text();
+      const t = (k) => { const mm = x.match(new RegExp("<" + k + ">([^<]*)</" + k + ">")); return mm ? mm[1].trim() : ""; };
+      const ent = (v) => v.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      if (!t("corporateNumber")) return json({ error: "not_found" }, 404, req);
+      return json({ ok: true, corporate_no: no, name: ent(t("name")), furigana: ent(t("furigana")),
+        address: ent(t("prefectureName") + t("cityName") + t("streetNumber")), post_code: t("postCode"),
+        closed: !!t("closeDate"), close_date: t("closeDate"), source: "国税庁 法人番号公表サイト" }, 200, req);
+    } catch (e) { return json({ error: "nta_unreachable" }, 502, req); }
+  }
+
   if (m === "GET" && path === "/api/ma/me") {
     const ls = await env.DB.prepare("SELECT id,status,company_name,industry,pref,deal,review_note,created_at,updated_at FROM ma_listings WHERE member_id=? ORDER BY created_at DESC").bind(u.id).all();
     const docs = await env.DB.prepare("SELECT d.id,d.listing_id,d.name,d.size,d.created_at FROM ma_docs d JOIN ma_listings l ON d.listing_id=l.id WHERE l.member_id=? ORDER BY d.created_at").bind(u.id).all();
@@ -207,8 +225,15 @@ export async function handleMa(req, env, path, m, json, sendMail) {
     const bin = Uint8Array.from(atob(data), (ch) => ch.charCodeAt(0));
     const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bin))].map((x) => x.toString(16).padStart(2, "0")).join("");
     const id = gid("DOC");
+    // 専用ストレージ（R2: MA_DOCS）があればそこへ。無ければ D1 に保存
+    let stored = data;
+    if (env.MA_DOCS) {
+      const key = `ma/${lid}/${id}`;
+      await env.MA_DOCS.put(key, bin, { httpMetadata: { contentType: mime }, customMetadata: { sha256: h, listing: lid } });
+      stored = "r2:" + key;
+    }
     await env.DB.prepare("INSERT INTO ma_docs (id,listing_id,member_id,name,mime,size,sha256,data,created_at) VALUES (?,?,?,?,?,?,?,?,?)")
-      .bind(id, lid, u.id, S(b.name, 120), mime, bin.length, h, data, now()).run();
+      .bind(id, lid, u.id, S(b.name, 120), mime, bin.length, h, stored, now()).run();
     await log(env, u.email, "doc_upload", lid, S(b.name, 120));
     return json({ ok: true, id, sha256: h }, 200, req);
   }
@@ -281,7 +306,13 @@ export async function handleMaAdmin(req, env, path, m, json) {
     const id = new URL(req.url).searchParams.get("id") || "";
     const r = await env.DB.prepare("SELECT name,mime,data FROM ma_docs WHERE id=?").bind(id).first();
     if (!r) return new Response("not found", { status: 404 });
-    const bin = Uint8Array.from(atob(r.data), (ch) => ch.charCodeAt(0));
+    let bin;
+    if (String(r.data).startsWith("r2:")) {
+      if (!env.MA_DOCS) return new Response("storage not bound", { status: 503 });
+      const o = await env.MA_DOCS.get(String(r.data).slice(3));
+      if (!o) return new Response("not found", { status: 404 });
+      bin = new Uint8Array(await o.arrayBuffer());
+    } else bin = Uint8Array.from(atob(r.data), (ch) => ch.charCodeAt(0));
     await log(env, "admin", "doc_view", id, r.name);
     return new Response(bin, { headers: { "Content-Type": r.mime, "Content-Disposition": "attachment; filename*=UTF-8''" + encodeURIComponent(r.name || id), "Cache-Control": "no-store" } });
   }

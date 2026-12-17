@@ -550,7 +550,7 @@ async function signNda(env, req, SITE, sendMail, nda, signer, seal) {
     await sendMail(env, {
       to: nda.email, reply_to: env.NDA_NOTIFY_TO || env.REPLY_TO || "info@115en.com",
       subject: `【株式会社GMS】秘密保持契約の締結完了（${doc_no}）`, text: mailBody + (pdf_hash ? `\nPDFハッシュ（SHA-256）：${pdf_hash}\n契約書PDFを添付しています。` : ""), attachments: att,
-      html: mailWrap("秘密保持契約の締結完了", `${esc(nda.company)} ${esc(nda.person || nda.rep_name)} 様<br><br>秘密保持契約の締結が完了しました。<br><br>文書番号：${doc_no}<br>締結日時：${signed_at_jst}<br><span style="font-size:12px;word-break:break-all">文書ハッシュ（SHA-256）：${doc_hash}</span><div style="margin:18px 0;padding:14px 16px;border:1px solid #9b6339;background:#fff">${keyHtml}</div>資料：<a href="${pageUrl}">${pageUrl}</a><br><br>解除キーは第三者に転送しないでください。有効期限後は、資料ページの「解除キーを更新」から更新できます。<pre style="white-space:pre-wrap;font-size:12px;line-height:1.8;background:#fff;border:1px solid #e4ded3;padding:14px;margin-top:20px">${esc(text)}</pre>`),
+      html: mailWrap("秘密保持契約の締結完了", `${esc(nda.company)} ${esc(nda.person || nda.rep_name)} 様<br><br>秘密保持契約の締結が完了しました。<br><br>文書番号：${doc_no}<br>締結日時：${signed_at_jst}<br><span style="font-size:12px;word-break:break-all">文書ハッシュ（SHA-256）：${doc_hash}</span><div style="margin:18px 0;padding:14px 16px;border:1px solid #C8161D;background:#fff">${keyHtml}</div>資料：<a href="${pageUrl}">${pageUrl}</a><br><br>解除キーは第三者に転送しないでください。有効期限後は、資料ページの「解除キーを更新」から更新できます。<pre style="white-space:pre-wrap;font-size:12px;line-height:1.8;background:#fff;border:1px solid #e4ded3;padding:14px;margin-top:20px">${esc(text)}</pre>`),
     });
     const tamjTo = env.NDA_NOTIFY_TO || env.NOTIFY_TO;
     if (tamjTo) await sendMail(env, {
@@ -630,7 +630,7 @@ export async function handleNda(req, env, path, m, json, sendMail) {
     const sent = await sendMail(env, {
       to: r.email, subject: `【株式会社GMS】秘密保持契約の確認コード ${c}`,
       text: `${r.company} ${r.person || r.rep_name} 様\n\n秘密保持契約の締結手続きの確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[r.listing]}\nお心当たりのない場合は、このメールを破棄してください。\n\n株式会社GMS（担当：大下 甚）`,
-      html: mailWrap("秘密保持契約の確認コード", `${esc(r.company)} ${esc(r.person || r.rep_name)} 様<br><br>締結手続きの確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#9b6339">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[r.listing])}<br><br><span style="color:#8a7c68;font-size:12px">お心当たりのない場合は、このメールを破棄してください。</span>`),
+      html: mailWrap("秘密保持契約の確認コード", `${esc(r.company)} ${esc(r.person || r.rep_name)} 様<br><br>締結手続きの確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#C8161D">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[r.listing])}<br><br><span style="color:#8a7c68;font-size:12px">お心当たりのない場合は、このメールを破棄してください。</span>`),
     });
     if (!sent) return json({ error: "mail_failed" }, 502, req);
     return json({ ok: true, id }, 200, req);
@@ -747,7 +747,7 @@ export async function handleNda(req, env, path, m, json, sendMail) {
       await sendMail(env, {
         to: email, subject: `【株式会社GMS】解除キー更新の確認コード ${c}`,
         text: `${nda.company} ${nda.person || nda.rep_name} 様\n\n解除キー更新の確認コードです。\n\n確認コード：${c}\n（有効期限15分）\n\n対象案件：${LISTINGS[listing]}\n文書番号：${nda.doc_no}\n\n株式会社GMS（担当：大下 甚）`,
-        html: mailWrap("解除キー更新の確認コード", `${esc(nda.company)} ${esc(nda.person || nda.rep_name)} 様<br><br>解除キー更新の確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#9b6339">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[listing])}<br>文書番号：${esc(nda.doc_no)}`),
+        html: mailWrap("解除キー更新の確認コード", `${esc(nda.company)} ${esc(nda.person || nda.rep_name)} 様<br><br>解除キー更新の確認コードです。<div style="font-size:26px;letter-spacing:.3em;font-weight:700;margin:14px 0;color:#C8161D">${c}</div>有効期限は15分です。<br>対象案件：${esc(LISTINGS[listing])}<br>文書番号：${esc(nda.doc_no)}`),
       });
     }
     return json({ ok: true }, 200, req);
@@ -888,10 +888,10 @@ h1{font-size:18px;margin:0 0 4px}.sub{color:#8a7c68;font-size:12.5px;margin:0 0 
 table{width:100%;border-collapse:collapse;background:#faf7f0;border:1px solid #c9bda8}
 th,td{padding:9px 8px;border-bottom:1px solid #e4ded3;text-align:left;vertical-align:top;font-size:13px}
 th{font-size:11.5px;color:#8a7c68;font-weight:600}
-.b{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid #9b6339;color:#9b6339;font-size:11.5px}
+.b{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid #C8161D;color:#C8161D;font-size:11.5px}
 .b.x{border-color:#b52d2d;color:#b52d2d}.b.o{border-color:#2e7d78;color:#2e7d78}
-button{border:1px solid #9b6339;background:#fff;color:#9b6339;border-radius:5px;padding:4px 10px;font-size:12px;cursor:pointer}
-button.p{background:#9b6339;color:#fff}
+button{border:1px solid #C8161D;background:#fff;color:#C8161D;border-radius:5px;padding:4px 10px;font-size:12px;cursor:pointer}
+button.p{background:#C8161D;color:#fff}
 .box{border:1px solid #c9bda8;background:#faf7f0;padding:16px;margin:22px 0}
 .box input,.box select{padding:7px 9px;border:1px solid #c9bda8;border-radius:5px;font-size:13px;margin:0 6px 8px 0}
 .muted{color:#8a7c68}.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}

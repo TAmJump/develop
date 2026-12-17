@@ -31,7 +31,7 @@ export async function handleMembersAdmin(req, env, path, m, json) {
 
 export const ADMIN_NAV = (cur) => `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
 ${[["/admin", "お問い合わせ", "inq"], ["/admin/nda", "NDA", "nda"], ["/admin/members", "会員", "mem"], ["/admin/ma", "M&A", "ma"]]
-  .map(([h, t, k]) => `<a href="${h}" style="text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid ${k === cur ? "#9b6339" : "#c9bda8"};border-radius:4px;background:${k === cur ? "#9b6339" : "#fff"};color:${k === cur ? "#fff" : "#6e6354"}">${t}</a>`).join("")}
+  .map(([h, t, k]) => `<a href="${h}" style="text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid ${k === cur ? "#C8161D" : "#c9bda8"};border-radius:4px;background:${k === cur ? "#C8161D" : "#fff"};color:${k === cur ? "#fff" : "#6e6354"}">${t}</a>`).join("")}
 <span style="width:1px;height:22px;background:#c9bda8;margin:0 4px"></span>
 <a href="https://develop.115en.com/" style="text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid #c9bda8;border-radius:4px;background:#fff;color:#6e6354">サイトのトップ</a>
 <a href="https://develop.115en.com/listings/" style="text-decoration:none;font-size:13px;padding:8px 14px;border:1px solid #c9bda8;border-radius:4px;background:#fff;color:#6e6354">案件一覧</a>

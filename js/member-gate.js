@@ -21,11 +21,11 @@
     "#tamj-mg .bx{background:#faf7f0;border:1px solid #c9bda8;padding:34px 30px;max-width:420px;width:90%;text-align:center}" +
     "#tamj-mg h2{font-family:'Noto Serif JP',serif;font-size:19px;font-weight:600;margin:6px 0 10px}" +
     "#tamj-mg p{font-size:13px;color:#6e6354;line-height:1.9;margin:0 0 18px}" +
-    "#tamj-mg a.b{display:block;padding:11px;border:1px solid #9b6339;border-radius:6px;text-decoration:none;font-size:14px;margin-top:10px}" +
-    "#tamj-mg a.p{background:#9b6339;color:#fff}#tamj-mg a.s{background:#fff;color:#9b6339}" +
+    "#tamj-mg a.b{display:block;padding:11px;border:1px solid #C8161D;border-radius:6px;text-decoration:none;font-size:14px;margin-top:10px}" +
+    "#tamj-mg a.p{background:#C8161D;color:#fff}#tamj-mg a.s{background:#fff;color:#C8161D}" +
     "#tamj-mg .k{margin-top:20px;padding-top:14px;border-top:1px solid #e4ded3;font-size:12px;color:#8a7c68;text-align:left}" +
     "#tamj-mg .k input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #c9bda8;border-radius:6px;font-size:14px;margin-top:6px}" +
-    "#tamj-mg .k button{margin-top:8px;padding:8px 14px;border:1px solid #9b6339;background:#fff;color:#9b6339;border-radius:6px;cursor:pointer}" +
+    "#tamj-mg .k button{margin-top:8px;padding:8px 14px;border:1px solid #C8161D;background:#fff;color:#C8161D;border-radius:6px;cursor:pointer}" +
     "#tamj-mg .er{color:#b52d2d;font-size:12px;min-height:16px;margin-top:6px}";
   (document.head || document.documentElement).appendChild(css);
 
@@ -36,7 +36,7 @@
       '<p>開発・M&amp;A案件の閲覧には、会員登録（無料）とログインが必要です。所在地・名称などの詳細は、案件ごとの秘密保持契約の締結後に表示します。</p>' +
       '<a class="b p" href="/login.html?return=' + back() + '">ログイン</a>' +
       '<a class="b s" href="/register.html?return=' + back() + '">会員登録（無料）</a>' +
-      '<p style="margin:12px 0 0;font-size:12px"><a href="/guide/" style="color:#7e4e2d">登録・ログインの方法（ご利用ガイド）</a></p>' +
+      '<p style="margin:12px 0 0;font-size:12px"><a href="/guide/" style="color:#9e1016">登録・ログインの方法（ご利用ガイド）</a></p>' +
       (onKey ? '<div class="k">解除キーをお持ちの方<input id="tamj-mg-k" type="password" autocomplete="off" placeholder="解除キー"><button id="tamj-mg-b">表示する</button><div class="er" id="tamj-mg-e"></div></div>' : '') +
       '</div>';
     (document.body || document.documentElement).appendChild(d);

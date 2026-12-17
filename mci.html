@@ -6,7 +6,7 @@
 <meta property="og:title" content="MCI 建築コスト指数｜GMS DEVELOP"><meta property="og:description" content="建築費を動かす8つの市場データを毎日ひとつの数字に。マンション・一戸建て・ガソリン・銅・住宅ローンの2000年からの値段と2030年の試算。"><meta property="og:type" content="website">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261217a">
+<link rel="stylesheet" href="/css/site.css?v=20261217b">
 
 </head><body>
 <header class="sh"><div class="wrap">
@@ -71,7 +71,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script src="/js/admin-bar.js"></script>
 <script src="/js/header-auth.js"></script>
-<script src="/js/mci.js?v=20261217a"></script><script>
+<script src="/js/mci.js?v=20261217b"></script><script>
 MCI.load().then(function(m){var v=m.mci,p=(v-1)*100;
 document.getElementById('mciV').textContent=v.toFixed(3);
 document.getElementById('mciP').textContent=(p>=0?'+':'')+p.toFixed(1)+'%（2022年4月比）';
@@ -87,4 +87,4 @@ h+='<div class="ind rv in"><div class="k"><span>'+L[k][0]+'</span><b>影響 '+lv
 document.getElementById('inds').innerHTML=h;
 var s='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;s+='<div class="ind rv in"><div class="k"><span>'+k+'</span><b>建物全体</b></div><div class="v">'+m.st[k].toFixed(3)+'</div><div class="c '+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</div></div>'});
 document.getElementById('sts').innerHTML=s;}).catch(function(){document.getElementById('inds').innerHTML='<p class="muted">市場データを読み込めませんでした。</p>'});
-</script><script src="/js/prices.js?v=20261217a"></script><script>PRICES.mount(document.getElementById("prices"))</script></body></html>
+</script><script src="/js/prices.js?v=20261217b"></script><script>PRICES.mount(document.getElementById("prices"))</script></body></html>

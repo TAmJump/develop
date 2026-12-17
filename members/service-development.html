@@ -15,19 +15,17 @@
 .mci-ind{padding:.8rem 1rem;background:var(--warm-white);text-align:left;border:1px solid var(--gray-200)}.mci-ind-label{font-size:.58rem;color:var(--gray-500);letter-spacing:.5px;text-transform:uppercase}.mci-ind-wt{font-size:.52rem;color:var(--gray-400);margin-top:1px;margin-bottom:.4rem}.mci-ind-val{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--black);margin-top:2px}.mci-ind-chg{font-size:.6rem;margin-top:2px;font-weight:600}
 .mci-struct-row{background:var(--warm-white);padding:5px 8px;text-align:center;border-radius:2px;border:1px solid var(--gray-200)}.mci-struct-name{display:block;font-size:.5rem;color:var(--gray-500);letter-spacing:1px}.mci-struct-val{display:block;font-family:var(--font-display);font-size:.78rem;font-weight:700;color:var(--black);margin-top:1px}.mci-struct-pct{display:block;font-size:.52rem;font-weight:600;margin-top:1px}</style>
 <link rel="stylesheet" href="/css/fonts.css?v=20261217a">
+<link rel="stylesheet" href="/css/tools-skin.css?v=20261217c">
 </head>
 <body>
-    <header id="siteHeader">
-        <a href="../index.html" class="header-logo"><span style="font-weight:700;letter-spacing:.04em">株式会社GMS</span></a>
-        <nav class="header-nav">
-            <a href="../index.html">トップ</a>
-            <a href="../listings/">案件一覧</a>
-            <a href="../members/index.html">ツール</a>
-            <a href="../guide/">ご利用ガイド</a>
-            <a href="../contact/">お問い合わせ</a>
-            <a href="#" onclick="logoutUser();return false;" class="nav-cta" style="font-size:11px;">ログアウト</a>
-        </nav>
-    </header>
+    <header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html">MCI</a><a href="/service.html" class="on">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+
 <section class="hero">
         <h1>介護・医療施設の開発シミュレーション</h1>
         <p><strong>施設種別＋入居者数</strong>を入力するだけで、面積→建築費→投資額を自動で概算します。</p>
@@ -54,12 +52,12 @@
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-bottom:.6rem" id="marketValues">
                 <div class="mci-ind"><div class="mci-ind-label">ドル円</div><div class="mci-ind-wt">×0.27</div><div class="mci-ind-val" id="mv_usdjpy">—</div><div class="mci-ind-chg" id="mv_usdjpy_chg"></div></div>
                 <div class="mci-ind"><div class="mci-ind-label">銅 $/lb</div><div class="mci-ind-wt">×0.18</div><div class="mci-ind-val" id="mv_copper">—</div><div class="mci-ind-chg" id="mv_copper_chg"></div></div>
-                <div class="mci-ind"><div class="mci-ind-label">鉄鋼 SLX</div><div class="mci-ind-wt">×0.15</div><div class="mci-ind-val" id="mv_steel">—</div><div class="mci-ind-chg" id="mv_steel_chg"></div></div>
+                <div class="mci-ind"><div class="mci-ind-label">鉄鋼 HRC</div><div class="mci-ind-wt">×0.15</div><div class="mci-ind-val" id="mv_steel">—</div><div class="mci-ind-chg" id="mv_steel_chg"></div></div>
                 <div class="mci-ind"><div class="mci-ind-label">原油 Brent</div><div class="mci-ind-wt">×0.12</div><div class="mci-ind-val" id="mv_brent">—</div><div class="mci-ind-chg" id="mv_brent_chg"></div></div>
                 <div class="mci-ind"><div class="mci-ind-label">日経平均</div><div class="mci-ind-wt">×0.10</div><div class="mci-ind-val" id="mv_nikkei">—</div><div class="mci-ind-chg" id="mv_nikkei_chg"></div></div>
-                <div class="mci-ind"><div class="mci-ind-label">木材 LBS</div><div class="mci-ind-wt">×0.08</div><div class="mci-ind-val" id="mv_lumber">—</div><div class="mci-ind-chg" id="mv_lumber_chg"></div></div>
+                <div class="mci-ind"><div class="mci-ind-label">木材 先物</div><div class="mci-ind-wt">×0.08</div><div class="mci-ind-val" id="mv_lumber">—</div><div class="mci-ind-chg" id="mv_lumber_chg"></div></div>
                 <div class="mci-ind"><div class="mci-ind-label">人民元/円</div><div class="mci-ind-wt">×0.06</div><div class="mci-ind-val" id="mv_cnyJpy">—</div><div class="mci-ind-chg" id="mv_cnyJpy_chg"></div></div>
-                <div class="mci-ind"><div class="mci-ind-label">長期金利</div><div class="mci-ind-wt">×0.04</div><div class="mci-ind-val" id="mv_jgb10y">—</div><div class="mci-ind-chg" id="mv_jgb10y_chg"></div></div>
+                <div class="mci-ind"><div class="mci-ind-label">長期金利（日本10年）</div><div class="mci-ind-wt">×0.04</div><div class="mci-ind-val" id="mv_jgb10y">—</div><div class="mci-ind-chg" id="mv_jgb10y_chg"></div></div>
             </div>
             <!-- Sub-indices + Structure + Controls -->
             <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.6rem">
@@ -386,18 +384,15 @@
             </div>
         </div>
     </section>
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand"><p style="font-weight:700">株式会社GMS</p></div>
-            <div class="footer-links">
-                <div class="footer-col"><h4>Tools</h4><a href="service-development.html">開発シミュレーター</a><a href="service-equipment.html">什器備品選定</a><a href="estimate-development.html">詳細見積</a><a href="scheme-structure.html">スキーム構造設計</a></div>
-                <div class="footer-col"><h4>Account</h4><a href="../members/index.html">ツール</a><a href="../register.html">会員登録（無料）</a></div>
-                <div class="footer-col"><h4>Support</h4><a href="../contact/">お問合せ</a><a href="../index.html">トップページ</a></div>
-                <div class="footer-col"><h4>Legal</h4><a href="../privacy.html">Privacy Policy</a><a href="../company/">会社概要</a></div>
-            </div>
-        </div>
-        <div class="footer-bottom"><p class="footer-copy">&copy; 2026 株式会社GMS All Rights Reserved.</p></div>
-    </footer>
+    <footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+
     <script>
         const _h = document.getElementById('siteHeader');
         if(_h) window.addEventListener('scroll', () => _h.classList.toggle('scrolled', window.scrollY > 50));
@@ -1574,5 +1569,33 @@
 })();
 </script>
 <script src="/js/admin-bar.js"></script>
+<script src="/js/simple-mode.js?v=20261217b"></script>
+<script>
+(function(){if(!window.SM)return;
+function g(i){return document.getElementById(i)}
+function clean(card){card.querySelectorAll('.row').forEach(function(r){if(!r.querySelector('label,input,select,.pill,span,div'))r.remove()})}
+/* 0 施設 */
+var c0=g('facilityType').closest('.card'),mr=g('multiRooms').closest('.row'),st=mr.previousElementSibling,hr=st.previousElementSibling;
+var d0=SM.wrapRange(hr,mr,'家族部屋・多床室・共用部','全室個室なら入力しなくてよい',true);
+var r=document.createElement('div');r.className='row';r.style.flexWrap='wrap';d0.querySelector('.in').insertBefore(r,d0.querySelector('.in').firstChild);
+['privateArea','familyRooms','familyRoomArea','commonFactor'].forEach(function(id){var l=g(id).closest('label');if(l)r.appendChild(l)});
+hr.remove();clean(c0);
+/* 1 建築条件 */
+var c1=g('pref').closest('.card'),p1=g('unit_cost').closest('.row');
+var d1=SM.moveFields(['gfa_m2','buildingType','useFactor','indexFactor'],p1,'延床面積・共用部・係数','自動で入る。変えたいときだけ');
+var zh=c1.querySelector('p.hint');if(zh)d1.querySelector('.in').appendChild(zh);clean(c1);
+/* 2〜5 */
+var cards=[].slice.call(c1.parentNode.children).filter(function(x){return x.classList&&x.classList.contains('card')});
+var i1=cards.indexOf(c1);if(cards.length>i1+1)SM.wrapRange(cards[i1+1],cards[cards.length-1],'詳細な条件','土地・仕入／建築費その他／開発作業／開業準備');
+/* MCI */
+var mv=g('marketValues');if(mv)SM.wrapRange(mv,mv.parentNode.lastElementChild,'MCIの内訳','8つの指標・構造別・反映のしかた',true);
+/* サマリー */
+var sc=document.querySelector('.summary-card'),tb=sc.querySelector('table'),tot=sc.querySelector('.total');if(tb&&tot){sc.insertBefore(tot,tb);SM.wrapRange(tb,tb,'費用の内訳','区分ごとの税抜・税込',true)}
+var bx=g('ownerLandAssume').closest('div[style*="f5f5f3"]'),hn=sc.querySelector('.yield-box').previousElementSibling;if(bx&&hn)SM.wrapRange(bx,hn,'収支の前提','土地・融資・賃料・経費',true);
+})();
+</script>
+<script>(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+function t(){var u=null;try{u=localStorage.getItem('tamj_session')||localStorage.getItem('tamj_admin')==='1'}catch(e){}document.querySelectorAll('header.sh [data-auth],.mnav [data-auth]').forEach(function(el){el.style.display=(el.dataset.auth==='logged-in')===!!u?'':'none'})}t();})();</script>
+<script src="/js/header-auth.js"></script>
 </body>
 </html>

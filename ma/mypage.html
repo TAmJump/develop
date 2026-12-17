@@ -6,7 +6,7 @@
 <meta property="og:title" content="マイページ｜M&A EXCHANGE"><meta property="og:description" content="M&A EXCHANGEの登録と審査の状況。"><meta property="og:type" content="website">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261217a">
+<link rel="stylesheet" href="/css/site.css?v=20261217b">
 
 </head><body>
 <header class="sh"><div class="wrap">
@@ -34,7 +34,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script src="/js/admin-bar.js"></script>
 <script src="/js/header-auth.js"></script>
-<script src="/ma/ma.js?v=20261217a"></script><script>
+<script src="/ma/ma.js?v=20261217b"></script><script>
 (function(){var g=document.getElementById("gate"),E=MA.esc;if(!MA.tok()){g.innerHTML=MA.loginBox();return}
 MA.call("GET","/api/ma/me").then(function(me){if(me._status===401){g.innerHTML=MA.loginBox();return}if(me.error){g.innerHTML='<div class="msg ng">'+MA.err(me)+'</div>';return}
 var h='<p class="muted">'+E(me.member.email)+'</p><h2 style="margin:26px 0 12px">売り手の登録</h2>';

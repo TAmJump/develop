@@ -6,7 +6,7 @@
 <meta property="og:title" content="GMS DEVELOP｜開発用地・建築コスト指数MCI・M&A"><meta property="og:description" content="建築費を動かす8つの市場データ（MCI）を毎日更新。開発費シミュレーターは登録なし・無料。開発用地とM&A案件、M&A EXCHANGE。株式会社GMS。"><meta property="og:type" content="website">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261217a">
+<link rel="stylesheet" href="/css/site.css?v=20261217b">
 
 </head><body>
 <header class="sh"><div class="wrap">
@@ -85,11 +85,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script src="/js/admin-bar.js"></script>
 <script src="/js/header-auth.js"></script>
-<script src="/js/mci.js?v=20261217a"></script><script>
+<script src="/js/mci.js?v=20261217b"></script><script>
 MCI.load().then(function(m){var v=m.mci,p=(v-1)*100;
 document.getElementById('mciV').textContent=v.toFixed(3);
 document.getElementById('mciP').textContent=(p>=0?'+':'')+p.toFixed(1)+'%（2022年4月比）';
 document.getElementById('mciD').textContent=' 更新 '+m.date;
 document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#C8161D');
 var c='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;c+='<span class="chip">'+k+' <b class="'+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</b></span>'});document.getElementById('mciC').innerHTML=c;}).catch(function(){});
-</script><script src="/js/prices.js?v=20261217a"></script><script>PRICES.mount(document.getElementById("prices"))</script><script src="/js/listing-status.js"></script></body></html>
+</script><script src="/js/prices.js?v=20261217b"></script><script>PRICES.mount(document.getElementById("prices"))</script><script src="/js/listing-status.js"></script></body></html>
