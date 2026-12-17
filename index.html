@@ -1,603 +1,95 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>不動産開発｜土地を売る。出口まで、設計する。 — GMS Development</title>
-<meta name="description" content="開発用地の売買と、介護・医療事業のM&A・事業承継。さらに開発シミュレーション・財務設計・見積まで一気通貫。全国・海外の案件に対応し、土地を売るだけでなく、建て方・持ち方・出口まで設計する不動産開発プラットフォーム。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{
---paper:#FFFFFF;--bone:#F5F2EC;--bone2:#ECE7DD;
---ink:#1A1815;--ink2:#2B2823;--stone:#8A7C68;--stone-d:#6E6354;
---g6:#6F6A61;--g5:#938D82;--line:#E4DED3;
---fr:'Fraunces',Georgia,serif;--sj:'Noto Serif JP',serif;
---jp:'Noto Sans JP',sans-serif;--es:'Inter',sans-serif;}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:var(--jp);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.85;font-size:15px;overflow-x:hidden;}
-a{color:inherit;text-decoration:none;}
-.wrap{max-width:1280px;margin:0 auto;padding:0 40px;}
-@media(max-width:640px){.wrap{padding:0 22px;}}
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMS DEVELOP｜開発用地・建築コスト指数MCI・M&A</title>
+<meta name="description" content="建築費を動かす8つの市場データ（MCI）を毎日更新。開発費シミュレーターは登録なし・無料。開発用地とM&A案件、M&A EXCHANGE。株式会社GMS。">
+<meta property="og:title" content="GMS DEVELOP｜開発用地・建築コスト指数MCI・M&A"><meta property="og:description" content="建築費を動かす8つの市場データ（MCI）を毎日更新。開発費シミュレーターは登録なし・無料。開発用地とM&A案件、M&A EXCHANGE。株式会社GMS。"><meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=20261217a">
 
-.corp-back{position:fixed;left:18px;bottom:16px;z-index:120;font-family:var(--es);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.78);backdrop-filter:blur(6px);border:1px solid var(--line);padding:7px 13px;transition:.2s;}
-.corp-back:hover{background:#fff;border-color:var(--stone);}
+</head><body>
+<header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="ey">GMS DEVELOP · LAND / COST / M&amp;A</div>
+<h1>DEVELOP<br>BY NUMBERS.<small>開発用地・建築コスト・M&amp;Aを、数字でひと目に。</small></h1>
+<p class="lead">建築費を動かす市場データを毎日更新。開発費のシミュレーションは登録なし・無料。</p>
+<div class="cta"><a class="btn a" href="/service.html">シミュレーターを使う</a><a class="btn o" href="/mci.html">MCIを見る</a></div></div>
+<a class="mcicard rv" href="/mci.html" style="text-decoration:none;display:block">
+<div class="t"><span>MCI · 建築コスト指数</span><span class="live">LIVE</span></div>
+<div class="v en" id="mciV">—</div>
+<div class="p en" id="mciP">—</div>
+<div class="d">2022年4月を1.000として、建築費を動かす8つの市場データから毎日計算。<span id="mciD"></span></div>
+<div id="mciS"></div>
+<div class="chips" id="mciC"></div></a>
+</div><svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#ff500b" stroke-width="3" points="0,40 760,40 790,40 808,6 830,58 846,24 860,40 1200,40"/></svg></section>
 
-/* Header */
-.hd{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s;}
-.hd .in{max-width:1280px;margin:0 auto;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;}
-.hd.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-.hd.scrolled .brand,.hd.scrolled .menu a{color:var(--ink);}
-.hd.scrolled .brand small{color:var(--stone);}
-.brand{font-family:var(--fr);font-size:20px;font-weight:500;letter-spacing:2px;color:#fff;line-height:1.1;}
-.brand small{display:block;font-family:var(--es);font-size:8.5px;letter-spacing:3px;font-weight:600;color:rgba(255,255,255,.85);margin-top:2px;}
-.menu{display:flex;gap:26px;align-items:center;}
-.menu a{font-family:var(--es);font-size:11.5px;font-weight:600;letter-spacing:1.3px;color:#fff;text-transform:uppercase;transition:.2s;}
-.menu a:hover{color:var(--stone);}
-.menu a.cta{border:1px solid rgba(255,255,255,.55);padding:9px 18px;}
-.hd.scrolled .menu a.cta{border-color:var(--ink);}
-.menu a.cta:hover{background:rgba(255,255,255,.12);color:#fff;}
-.hd.scrolled .menu a.cta:hover{background:var(--ink);color:#fff;}
-.burger{display:none;background:none;border:none;cursor:pointer;width:28px;height:20px;position:relative;z-index:101;padding:0;}
-.burger span{display:block;position:absolute;left:0;right:0;height:2px;background:#fff;transition:.25s;}
-.burger span:nth-child(1){top:1px;}.burger span:nth-child(2){top:9px;}.burger span:nth-child(3){top:17px;}
-.hd.scrolled .burger span{background:var(--ink);}
-body.mnav-open .burger span{background:var(--ink);}
-body.mnav-open .burger span:nth-child(1){top:9px;transform:rotate(45deg);}
-body.mnav-open .burger span:nth-child(2){opacity:0;}
-body.mnav-open .burger span:nth-child(3){top:9px;transform:rotate(-45deg);}
-body.mnav-open .hd{background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-body.mnav-open .hd .brand{color:var(--ink);}
-body.mnav-open .hd .brand small{color:var(--stone);}
-.mnav{position:fixed;top:0;left:0;right:0;z-index:99;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .3s ease;padding:74px 22px 22px;display:flex;flex-direction:column;}
-.mnav.open{transform:translateY(0);}
-.mnav a{font-family:var(--jp);font-size:15px;font-weight:500;color:var(--ink);padding:15px 4px;border-bottom:1px solid var(--line);}
-.mnav a:last-child{border-bottom:none;}
-@media(max-width:820px){.menu a.hidem{display:none;}.hd .in{padding:18px 22px;}.menu{display:none;}.burger{display:block;}}
-@media(min-width:821px){.mnav{display:none;}}
+<section class="sec" id="price"><div class="wrap">
+<div class="eh rv"><span class="num">01 — PRICE</span><h2>PRICE<br>CHANGES.</h2><p>MCIの8指標（為替・銅・鉄鋼・原油・木材・金利ほか）が効くモノの値段。2000年から、いま、2030年の試算まで。</p></div>
+<div id="prices" class="rv"></div>
+<p style="margin:18px 0 0"><a class="btn o sm" href="/mci.html">MCIの中身を見る →</a></p>
+</div></section>
 
-/* Hero */
-.hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;}
-.hero .bg{position:absolute;inset:0;background:url('img/hero-coast.png') center/cover no-repeat;animation:sz 18s ease-out forwards;}
-@keyframes sz{from{transform:scale(1.08)}to{transform:scale(1)}}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,24,21,.40) 0%,rgba(26,24,21,.10) 34%,rgba(26,24,21,.72) 100%);}
-.hero .in{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:0 40px 92px;}
-.hero .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;opacity:.92;margin-bottom:22px;display:flex;align-items:center;gap:14px;}
-.hero .ey:before{content:"";width:42px;height:1px;background:rgba(255,255,255,.7);}
-.hero h1{font-family:var(--sj);font-size:52px;font-weight:500;line-height:1.4;letter-spacing:2px;margin-bottom:18px;}
-.hero .en{font-family:var(--fr);font-style:italic;font-size:22px;font-weight:400;opacity:.9;letter-spacing:.5px;margin-bottom:30px;}
-.hero .cta{display:inline-flex;align-items:center;gap:12px;font-family:var(--es);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:6px;transition:.25s;}
-.hero .cta:hover{gap:20px;}
-.hero .imgnote{position:absolute;right:40px;bottom:22px;font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.5px;}
-@media(max-width:760px){.hero h1{font-size:31px;}.hero .en{font-size:17px;}.hero .in{padding:0 22px 64px;}.hero .imgnote{right:22px;}}
+<section class="sec soft" id="tools"><div class="wrap">
+<div class="eh rv"><span class="num">02 — TOOLS</span><h2>FREE<br>TOOLS.</h2><p>登録なし・無料で使える。印刷・PDF・CSVの保存だけ会員登録（無料）。</p></div>
+<div class="grid g3"><a class="card rv" href="/members/service-development.html"><span class="n">01</span><h3>開発費シミュレーター</h3><p>施設の種類と入居者数から、面積・建築費・総投資額を概算。47都道府県・4構造・MCI連動。</p><span class="tag k">登録なし・無料</span><span class="go">使う</span></a><a class="card rv" href="/members/service-equipment.html"><span class="n">02</span><h3>什器備品＋リース</h3><p>必要な備品の数を自動で出し、購入とリースを比べる。</p><span class="tag k">登録なし・無料</span><span class="go">使う</span></a><a class="card rv" href="/members/estimate-development.html"><span class="n">03</span><h3>収支・見積</h3><p>NOI・返済後キャッシュフロー・自己資金利回り。融資条件を変えて比べる。</p><span class="tag k">登録なし・無料</span><span class="go">使う</span></a><a class="card rv" href="/members/scheme-structure.html"><span class="n">04</span><h3>財務設計</h3><p>持ち方でBSがどう変わるか。リース会計（IFRS16／ASC842）の仕訳まで。</p><span class="tag k">登録なし・無料</span><span class="go">使う</span></a><a class="card rv" href="/members/scheme-structure.html"><span class="n">05</span><h3>スキーム設計</h3><p>SPC・運営会社・ファンドの三層構造を比べる。</p><span class="tag k">登録なし・無料</span><span class="go">使う</span></a><div class="card rv"><span class="n">06</span><h3>全国エリア調査</h3><p>住所を入れると、洪水・土砂災害、低地、冠水しやすい道路、周辺の病院・介護施設を一画面で。</p>
+<form class="quick" action="/area/" method="get"><input name="q" placeholder="例：練馬区、大宮駅" aria-label="住所・地名・駅名"><button class="btn a sm" type="submit">調べる</button></form></div></div>
+</div></section>
 
-/* Intro */
-.intro{padding:104px 0 78px;text-align:center;}
-.intro .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:22px;}
-.intro h2{font-family:var(--sj);font-size:30px;font-weight:500;line-height:1.66;letter-spacing:1px;margin-bottom:24px;}
-.intro p{max-width:660px;margin:0 auto;font-size:14.5px;color:var(--g6);line-height:2.1;font-weight:300;}
+<section class="sec" id="listings"><div class="wrap">
+<div class="eh rv"><span class="num">03 — LISTINGS</span><h2>LISTINGS.</h2><p>開発用地とM&amp;A案件。概要は会員登録（無料）で閲覧。所在地などの詳細は、案件ごとの秘密保持契約のあとに表示。</p></div>
+<div class="grid g2">
+<a class="card img rv" href="/listings/murakami/"><div class="ph"><img src="/listings/murakami/aerial.jpg" alt="村上3街区 複合ヘルスケア開発" loading="lazy"></div><div class="tx"><span class="tag">開発案件</span><h3>村上3街区 複合ヘルスケア開発</h3><p>敷地12,429㎡。介護2棟・グループホーム・デイ・クリニック・商業。運営事業者を募集。</p><span class="go">案件を見る</span></div></a>
+<a class="card rv" href="/listings/nursing2/"><span class="tag">M&amp;A案件</span><h3>新築 医療対応型有料老人ホーム 2棟</h3><p>東京23区東部。合計145室、2025〜26年竣工。賃借運営者の募集・取得の提案。</p><span class="go">案件を見る</span></a>
+</div>
+<p style="margin:18px 0 0"><a class="btn o sm" href="/listings/">案件一覧 →</a></p>
+</div></section>
 
-/* Properties */
-.props{padding:24px 0 40px;}
-.phead{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:46px;gap:16px;}
-.phead h3{font-family:var(--fr);font-size:25px;font-weight:500;letter-spacing:1px;}
-.phead h3 .jp{font-family:var(--sj);font-size:15px;font-weight:500;color:var(--stone-d);margin-left:14px;letter-spacing:.5px;}
-.phead span{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:2px;color:var(--stone);text-transform:uppercase;white-space:nowrap;}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
-@media(max-width:860px){.grid{grid-template-columns:1fr;gap:54px;}}
-.card{display:block;color:inherit;}
-.card .imgw{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bone2);}
-.card .imgw img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);}
-.card:hover .imgw img{transform:scale(1.05);}
-.card .num{position:absolute;top:20px;left:20px;font-family:var(--fr);font-size:13px;font-weight:600;letter-spacing:2px;color:#fff;mix-blend-mode:difference;}
-.card .loc{position:absolute;top:20px;right:20px;font-family:var(--es);font-size:10.5px;font-weight:600;letter-spacing:1.5px;color:#fff;background:rgba(26,24,21,.5);backdrop-filter:blur(4px);padding:5px 11px;text-transform:uppercase;}
-.card .cg{position:absolute;bottom:12px;right:12px;font-size:9.5px;color:#fff;background:rgba(26,24,21,.45);padding:3px 8px;letter-spacing:.5px;}
-.card .body{padding-top:24px;}
-.card .nm{font-family:var(--sj);font-size:23px;font-weight:500;letter-spacing:.5px;margin-bottom:5px;}
-.card .ten{font-family:var(--fr);font-style:italic;font-size:14px;color:var(--stone);margin-bottom:18px;}
-.card .specs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:16px;}
-.card .specs div{flex:1;padding:15px 4px;border-right:1px solid var(--line);}
-.card .specs div:last-child{border-right:none;}
-.card .specs .v{font-family:var(--fr);font-size:25px;font-weight:500;line-height:1;}
-.card .specs .v.jp{font-family:var(--sj);font-size:18px;font-weight:700;}
-.card .specs .v .u{font-size:12px;font-weight:600;color:var(--stone);margin-left:2px;font-family:var(--jp);}
-.card .specs .l{font-size:10.5px;color:var(--g6);margin-top:7px;letter-spacing:.3px;}
-.card .price{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
-.card .price .pl{font-size:11px;color:var(--g6);letter-spacing:1px;}
-.card .price .pv{font-family:var(--fr);font-size:26px;font-weight:600;letter-spacing:.5px;}
-.card .price .pv .u{font-family:var(--jp);font-size:13px;font-weight:600;}
-.card .desc{font-size:13px;color:var(--g6);line-height:1.95;margin-bottom:20px;font-weight:300;}
-.card .more{display:inline-flex;align-items:center;gap:10px;font-family:var(--es);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:.25s;}
-.card:hover .more{gap:18px;color:var(--stone-d);}
+<section class="sec soft" id="ma"><div class="wrap">
+<div class="eh rv"><span class="num">04 — M&amp;A EXCHANGE</span><h2>M&amp;A<br>EXCHANGE.</h2><p>会社・事業の売り手と買い手が、直接条件を出し合う場所。いまは架空案件のデモで公開中。</p></div>
+<div class="grid g3">
+<a class="card rv" href="/ma/sell.html"><span class="n">SELL</span><h3>売りたい</h3><p>会社と希望条件を登録（無料）。審査のあと、社名を伏せて掲載。売る予定がなくても登録できる。</p><span class="go">売り手として登録</span></a>
+<a class="card rv" href="/ma/buy.html"><span class="n">BUY</span><h3>買いたい</h3><p>業種・地域・予算などの希望を登録。条件に合う案件を探す。</p><span class="go">買い手として登録</span></a>
+<a class="card rv" href="/ma/"><span class="n">BROWSE</span><h3>案件を見る</h3><p>業種・地域・売上の規模・譲渡の形で絞り込み。<span class="demo">DEMO</span></p><span class="go">一覧へ</span></a>
+</div></div></section>
 
-/* M&A panel */
-.mna{padding:30px 0 96px;}
-.mna-box{background:var(--bone);border:1px solid var(--line);padding:54px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;}
-@media(max-width:820px){.mna-box{grid-template-columns:1fr;gap:30px;padding:38px 26px;}}
-.mna-box h4{font-family:var(--sj);font-size:23px;font-weight:500;line-height:1.6;letter-spacing:.5px;margin-bottom:16px;}
-.mna-box p{font-size:13.5px;color:var(--g6);line-height:2.05;font-weight:300;margin-bottom:22px;}
-.mna-box .more{display:inline-flex;align-items:center;gap:10px;font-family:var(--es);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px;transition:.25s;}
-.mna-box .more:hover{gap:18px;color:var(--stone-d);border-color:var(--stone);}
-.mna-tags{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
-.mna-tags div{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2);}
-.mna-tags div .k{font-family:var(--es);font-size:10px;font-weight:600;letter-spacing:1px;color:var(--stone);text-transform:uppercase;width:62px;flex-shrink:0;}
+<section class="sec" id="flow"><div class="wrap">
+<div class="eh rv"><span class="num">05 — FLOW</span><h2>HOW IT<br>WORKS.</h2></div>
+<div class="flow rv"><div><b>01</b><h4>案件を見る</h4><p>開発用地・M&amp;A案件</p></div><div><b>02</b><h4>試算する</h4><p>建築費・収支・持ち方</p></div><div><b>03</b><h4>相談する</h4><p>条件を整理して精度を上げる</p></div><div><b>04</b><h4>設計する</h4><p>見積・財務・出口まで</p></div></div>
+</div></section>
 
-/* Develop / funnel */
-.dev{background:var(--bone);border-top:1px solid var(--line);padding:96px 0;}
-.dev .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:16px;text-align:center;}
-.dev h2{font-family:var(--sj);font-size:30px;font-weight:500;line-height:1.6;letter-spacing:1px;text-align:center;margin-bottom:18px;}
-.dev .lead{max-width:680px;margin:0 auto 56px;text-align:center;font-size:14.5px;color:var(--g6);line-height:2.1;font-weight:300;}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1040px;margin:0 auto;border:1px solid var(--line);background:var(--paper);}
-@media(max-width:820px){.flow{grid-template-columns:1fr 1fr;}}
-@media(max-width:480px){.flow{grid-template-columns:1fr;}}
-.step{padding:34px 26px;border-right:1px solid var(--line);position:relative;}
-.step:last-child{border-right:none;}
-@media(max-width:820px){.step:nth-child(2n){border-right:none;}.step{border-bottom:1px solid var(--line);}.step:nth-last-child(-n+2){border-bottom:none;}}
-@media(max-width:480px){.step{border-right:none;border-bottom:1px solid var(--line);}.step:last-child{border-bottom:none;}}
-.step .n{font-family:var(--fr);font-size:13px;font-weight:600;letter-spacing:2px;color:var(--stone);margin-bottom:14px;}
-.step h4{font-family:var(--sj);font-size:18px;font-weight:500;letter-spacing:.5px;margin-bottom:10px;}
-.step p{font-size:12.5px;color:var(--g6);line-height:1.9;font-weight:300;}
-.step .pill{display:inline-block;margin-top:12px;font-family:var(--es);font-size:9.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line);color:var(--stone-d);}
-.step .pill.gate{border-color:var(--stone);color:var(--stone-d);}
-.step{transition:background .2s;}
-.step:hover{background:var(--bone);}
-.step:hover h4{color:var(--stone-d);}
-.dev .cta-row{display:flex;gap:14px;justify-content:center;margin-top:48px;flex-wrap:wrap;}
-.btn{font-family:var(--es);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:15px 32px;transition:.25s;display:inline-flex;align-items:center;gap:10px;}
-.btn.fill{background:var(--ink);color:#fff;}
-.btn.fill:hover{background:var(--ink2);gap:16px;}
-.btn.line{border:1px solid var(--ink);color:var(--ink);}
-.btn.line:hover{background:var(--ink);color:#fff;}
-
-/* Contact strip */
-.strip{background:linear-gradient(rgba(26,24,21,.84),rgba(26,24,21,.9)),url('img/band-resort.png') center/cover;color:#fff;padding:92px 0;}
-.strip .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;}
-@media(max-width:860px){.strip .grid2{grid-template-columns:1fr;gap:34px;}}
-.strip .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:18px;}
-.strip h3{font-family:var(--sj);font-size:27px;font-weight:500;line-height:1.6;margin-bottom:22px;}
-.strip p{font-size:14px;color:rgba(255,255,255,.72);line-height:2.05;font-weight:300;}
-.contact-card{border:1px solid rgba(255,255,255,.14);padding:34px 36px;}
-.contact-card .lbl{font-family:var(--es);font-size:10px;font-weight:600;letter-spacing:2px;color:var(--stone);text-transform:uppercase;margin-bottom:18px;}
-.contact-card table{width:100%;border-collapse:collapse;font-size:13px;}
-.contact-card th,.contact-card td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);text-align:left;vertical-align:top;}
-.contact-card th{color:rgba(255,255,255,.5);font-weight:400;width:96px;white-space:nowrap;}
-.contact-card td{color:#fff;font-weight:300;}
-.contact-card td a{color:#fff;border-bottom:1px solid var(--stone);}
-.contact-card tr:last-child th,.contact-card tr:last-child td{border-bottom:none;}
-.contact-card .mail{display:inline-block;margin-top:22px;font-family:var(--es);font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);padding:13px 26px;transition:.2s;}
-.contact-card .mail:hover{background:#fff;color:var(--ink);}
-
-/* Footer */
-.footer{background:var(--bone);padding:46px 40px;text-align:center;color:var(--g6);}
-.footer .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-family:var(--es);font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;}
-.footer .links a{color:var(--ink);}
-.footer .i{font-size:11.5px;line-height:1.95;}
-.footer .i a{color:var(--ink);border-bottom:1px solid var(--line);}
-.footer .note{max-width:960px;margin:14px auto 0;font-size:10px;color:var(--g5);line-height:1.8;}
-.footer .cp{font-family:var(--fr);font-size:12px;color:var(--ink);margin-top:18px;letter-spacing:1px;}
-.mci{padding:96px 0;border-top:1px solid var(--line);}
-.mci .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:16px;text-align:center;}
-.mci h2{font-family:var(--sj);font-size:30px;font-weight:500;line-height:1.6;letter-spacing:1px;text-align:center;margin-bottom:18px;}
-.mci .lead{max-width:680px;margin:0 auto 44px;text-align:center;font-size:14.5px;color:var(--g6);line-height:2.1;font-weight:300;}
-.mci .shot{max-width:920px;margin:0 auto;border:1px solid var(--line);box-shadow:0 8px 40px rgba(26,24,21,.07);}
-.mci .shot img{width:100%;display:block;}
-.mci .cap{text-align:center;font-family:var(--fr);font-style:italic;font-size:13px;color:var(--stone-d);margin-top:20px;}
-.tools{padding:0 0 96px;}
-.tools .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--stone);margin-bottom:16px;text-align:center;}
-.tools h2{font-family:var(--sj);font-size:28px;font-weight:500;letter-spacing:1px;text-align:center;margin-bottom:14px;}
-.tools .lead{max-width:640px;margin:0 auto 44px;text-align:center;font-size:14px;color:var(--g6);line-height:2;font-weight:300;}
-.tgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
-@media(max-width:900px){.tgrid{grid-template-columns:1fr 1fr;}}
-@media(max-width:600px){.tgrid{grid-template-columns:1fr;}}
-.tcard{border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;}
-.tcard .timg{aspect-ratio:16/10;overflow:hidden;background:var(--bone2);border-bottom:1px solid var(--line);}
-.tcard .timg img{width:100%;height:100%;object-fit:cover;}
-.tcard .tbody{padding:22px 22px 24px;}
-.tcard .tnum{font-family:var(--fr);font-size:10.5px;font-weight:600;letter-spacing:2px;color:var(--stone);margin-bottom:8px;}
-.tcard h4{font-family:var(--sj);font-size:17px;font-weight:500;letter-spacing:.5px;margin-bottom:10px;}
-.tcard p{font-size:12.5px;color:var(--g6);line-height:1.9;font-weight:300;margin-bottom:14px;}
-.tcard .ttags{display:flex;gap:6px;flex-wrap:wrap;}
-.tcard .ttag{font-family:var(--es);font-size:9.5px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border:1px solid var(--line);color:var(--stone-d);}
-.tcard .ttag.pro{border-color:var(--stone);color:var(--stone-d);background:var(--bone);}
-
-/* 会員登録（無料）の案内 */
-:root{--coral:#D2553F;--coral-d:#B8452F;--teal:#2E7D78;--cream:#FBF7EF}
-.hero .cta.reg{margin-left:26px;border:0;padding:12px 22px;background:var(--coral);color:#fff;letter-spacing:1.5px}
-.hero .cta.reg:hover{background:var(--coral-d)}
-.member{padding:86px 0 90px;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.member .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--coral);margin-bottom:14px;text-align:center}
-.member h2{font-family:var(--sj);font-size:28px;font-weight:500;text-align:center;margin-bottom:12px}
-.member .lead{text-align:center;font-size:14px;color:var(--g6);line-height:2;max-width:680px;margin:0 auto 40px}
-.member .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.member .col{background:#fff;border:1px solid var(--line);border-top:3px solid var(--coral);padding:28px 28px 26px}
-.member .col.nda{border-top-color:var(--teal)}
-.member .col h3{font-family:var(--sj);font-size:19px;font-weight:600;margin-bottom:4px}
-.member .col .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:99px;margin-bottom:14px;border:1px solid var(--coral);color:var(--coral)}
-.member .col.nda .tag{border-color:var(--teal);color:var(--teal)}
-.member .col ul{list-style:none;margin:0;padding:0}
-.member .col li{font-size:13.5px;line-height:1.8;padding:9px 0 9px 22px;border-bottom:1px dashed var(--line);position:relative;color:var(--ink2)}
-.member .col li:last-child{border-bottom:0}
-.member .col li:before{content:"";position:absolute;left:4px;top:17px;width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.member .col.nda li:before{background:var(--teal)}
-.member .col li small{display:block;color:var(--g5);font-size:12px}
-.member .flow{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0 0;border:1px solid var(--line);background:#fff}
-.member .flow div{padding:18px 16px;border-right:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--ink2)}
-.member .flow div:last-child{border-right:0}
-.member .flow b{display:block;font-family:var(--fr);font-size:20px;color:var(--coral);font-weight:500;margin-bottom:4px}
-.member .act{text-align:center;margin-top:34px}
-.regbtn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;padding:14px 30px;border-radius:4px;transition:.2s}
-.regbtn:hover{background:var(--coral-d)}
-.reglink{display:inline-block;margin-left:18px;font-size:13px;color:var(--stone-d);border-bottom:1px solid var(--line);padding-bottom:2px}
-.regband{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0}
-.regband .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.regband p{font-size:14px;color:var(--ink2);line-height:1.8;margin:0}
-.regband p b{color:var(--coral)}
-@media(max-width:820px){.member .cols{grid-template-columns:1fr}.member .flow{grid-template-columns:1fr 1fr}.member .flow div:nth-child(2){border-right:0}.member .flow div:nth-child(-n+2){border-bottom:1px solid var(--line)}.hero .cta.reg{margin:16px 0 0}}
-
-/* 全国エリア調査の案内（ヒーロー直下） */
-.areaq{background:#fff;border-bottom:1px solid var(--line);border-top:4px solid var(--teal)}
-.areaq .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:44px}
-.areaq .ey{font-family:var(--es);font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-.areaq h2{font-family:var(--sj);font-size:26px;font-weight:500;margin:0 0 10px;line-height:1.5}
-.areaq p{font-size:14px;color:var(--g6);line-height:1.95;margin:0}
-.areaq .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.areaq .tags span{border:1px solid var(--line);background:var(--cream);font-size:12px;padding:3px 10px;border-radius:99px;color:var(--ink2)}
-.areaq form{background:var(--cream);border:1px solid var(--line);padding:22px;box-shadow:14px 14px 0 #dfe9e6}
-.areaq label{display:block;font-size:12px;color:var(--g6);margin-bottom:8px}
-.areaq .row{display:flex;gap:8px}
-.areaq input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;padding:12px 14px;font-size:15px;border-radius:4px}
-.areaq button{background:var(--teal);color:#fff;border:0;padding:0 22px;font-size:14px;font-weight:700;border-radius:4px;cursor:pointer;white-space:nowrap}
-.areaq .note{font-size:11.5px;color:var(--g5);margin-top:10px}
-@media(max-width:820px){.areaq .wrap{grid-template-columns:1fr;gap:22px}.areaq form{box-shadow:8px 8px 0 #dfe9e6}}
-</style>
-
-<style>
-.launcher{padding:78px 0 30px;background:var(--bone,#F5F2EC);border-top:1px solid var(--line,#E4DED3)}
-.launcher .ey{font:10px/1 'Inter',monospace;letter-spacing:.26em;color:#9b6339;text-transform:uppercase}
-.launcher h2{font-family:'Noto Serif JP',serif;font-size:25px;margin:12px 0 18px}
-.lc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
-.lc-tab{border:1px solid #E4DED3;background:#fff;color:#6E6354;border-radius:22px;padding:7px 15px;font-size:12.5px;cursor:pointer;font-family:inherit}
-.lc-tab.on{background:#1A1815;color:#fff;border-color:#1A1815}
-.lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.lc-grid.lc-sm{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:16px}
-.lc{display:flex;flex-direction:column;background:#fff;border:1px solid #E4DED3;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .14s ease,box-shadow .14s ease}
-.lc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(26,24,21,.10)}
-.lc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ECE7DD}
-.lc .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.lc .ph-t{position:absolute;left:10px;top:10px;font:9px/1 'Inter',monospace;letter-spacing:.16em;background:rgba(26,24,21,.78);color:#fff;padding:5px 8px;border-radius:3px}
-.lc .tx{padding:14px 15px 16px}
-.lc b{display:block;font-family:'Noto Serif JP',serif;font-size:14.5px;font-weight:600;line-height:1.5}
-.lc i{display:block;font-style:normal;font:10px/1.6 'Inter',monospace;letter-spacing:.1em;color:#9b6339;margin:3px 0 6px}
-.lc span{display:block;font-size:11.8px;color:#6E6354;line-height:1.65}
-.lc-sm .lc{padding:16px 16px 15px;border-radius:12px}
-.lc-sm em{font:10px/1 'Inter',monospace;letter-spacing:.14em;color:#9b6339;font-style:normal}
-.lc-sm b{margin-top:8px;font-size:13.5px}
-.lc-sm span{margin-top:5px}
-.lc-sm .bdg{display:inline-block;margin-top:9px;font:9px/1 'Inter',monospace;letter-spacing:.12em;border:1px solid #a4863f;color:#856a2c;background:#f5efe1;border-radius:2px;padding:4px 7px}
-.lc.hide{display:none}
-.lc-head{font-family:'Noto Serif JP',serif;font-size:14px;margin:26px 0 12px;padding-bottom:7px;border-bottom:1px solid #E4DED3;color:#1A1815}
-.lc-head:first-of-type{margin-top:0}
-.lc-head.hide,.lc-grid.hide{display:none}
-@media(max-width:640px){.launcher{padding:56px 0 20px}.launcher h2{font-size:20px}.lc-grid{grid-template-columns:1fr 1fr;gap:11px}.lc-grid.lc-sm{grid-template-columns:1fr 1fr;gap:11px}.lc b{font-size:12.5px}.lc span{font-size:11px}.lc .tx{padding:11px 11px 13px}.lc-sm .lc{padding:13px}}
-</style>
+<section class="band"><div class="wrap">
+<h2>JOIN FREE.</h2><p>会員登録（無料）で、試算結果の印刷・保存、案件の概要、M&amp;A EXCHANGEへの登録が使える。</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn w" href="/register.html">会員登録（無料）</a><a class="btn ow" href="/contact/">相談する</a></div>
+</div></section>
+</main><footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+<script src="/js/auth.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded',function(){
- var tabs=document.querySelectorAll('.lc-tab');
- tabs.forEach(function(t){t.onclick=function(){
-  tabs.forEach(function(x){x.classList.remove('on')});t.classList.add('on');
-  var f=t.dataset.f;
-  document.querySelectorAll('.lc,.lc-head,.lc-grid').forEach(function(c){c.classList.toggle('hide',!(f==='all'||c.dataset.g===f))});
- };});
-});
-</script>
-</head>
-<body>
-
-
-
-<header class="hd" id="siteHeader">
-  <div class="in">
-    <a href="index.html" class="brand">不動産開発<small>TAMJ DEVELOPMENT</small></a>
-    <nav class="menu">
-      <a href="listings/">案件一覧</a>
-      <a href="members/index.html">ツール</a>
-      <a href="guide/">ご利用ガイド</a>
-      <a href="contact/" class="cta">お問い合わせ</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-</header>
-<nav class="mnav" id="mnav">
-  <a href="#menu">取扱案件</a>
-  <a href="#develop">開発を設計する</a>
-  <a href="listings/">案件一覧</a>
-  <a href="hearing/">ヒアリング</a>
-  <a href="members/index.html">ツール</a>
-  <a href="guide/">ご利用ガイド</a>
-  <a href="contact/">お問い合わせ</a>
-</nav>
-
-<header class="hero" id="top">
-  <div class="bg"></div>
-  <div class="ov"></div>
-  <div class="in">
-    <div class="ey">Development Land &amp; M&amp;A · Japan &amp; Worldwide</div>
-    <h1>土地を売る。<br>出口まで、設計する。</h1>
-    <div class="en">Land — designed all the way to the exit.</div>
-    <a href="#menu" class="cta">取扱案件を見る &darr;</a><a href="login.html" class="cta reg" data-auth="logged-out">会員登録（無料）／ログイン &rarr;</a>
-  </div>
-  <div class="imgnote">Artist's impression（完成予想イメージ・CG）</div>
-</header>
-
-<section class="intro">
-  <div class="wrap">
-    <div class="ey">Land × Financial Design</div>
-    <h2>構想から、建て方・持ち方、<br>出口まで一気通貫で。</h2>
-    <p>全国・海外の開発用地の売買と、介護・医療事業のM&amp;A・事業承継。さらにその土地・事業を「どう建て、どう持ち、どう出口を取るか」まで、シミュレーションと財務設計で一気通貫に支えます。土地を渡して終わりにしない——それが私たちの設計です。</p>
-  </div>
-</section>
-
-
-<section class="areaq" id="area">
-  <div class="wrap">
-    <div>
-      <div class="ey">Area Check · Japan</div>
-      <h2>全国エリア調査（ハザード・周辺施設・水害対策）</h2>
-      <p>開発候補地の住所を入れると、洪水・土砂災害の想定区域、雨水が集まりやすい低地、冠水しやすいアンダーパス、周辺の病院・診療所・介護施設、浸水・停電に備える設計の目安と国の支援制度までを一画面で確認。</p>
-      <div class="tags"><span>ハザードマップ</span><span>低地・窪地</span><span>アンダーパス</span><span>周辺の医療・介護施設</span><span>浸水対策の概算</span><span>国の支援制度</span></div>
-    </div>
-    <form action="area/" method="get">
-      <label for="areaq-in">調べる住所・地名・駅名</label>
-      <div class="row"><input id="areaq-in" name="q" type="text" placeholder="例：横浜市青葉区、大宮駅" autocomplete="off"><button type="submit">調べる</button></div>
-      <div class="note">登録なしで利用可。［弊社の見解］のレイヤーと印刷・PDF保存は会員登録（無料）。</div>
-    </form>
-  </div>
-</section>
-<section class="member" id="member">
-  <div class="wrap">
-    <div class="ey">Membership · Free</div>
-    <h2>会員登録（無料）で使える機能と、秘密保持契約が必要な情報</h2>
-    <p class="lead">ツールと取扱案件の閲覧は、会員登録（無料）とログインのうえでご利用いただけます。案件の所在地・名称などの詳細は、案件ごとに秘密保持契約（NDA）を締結したうえで表示します。</p>
-    <div class="cols">
-      <div class="col">
-        <span class="tag">会員登録（無料）で利用可</span>
-        <h3>ツール・案件の概要</h3>
-        <ul>
-          <li>開発費シミュレーター<small>施設種別と入居者数から面積・建築費・投資額を概算</small></li>
-          <li>什器備品＋リース設計<small>数量の自動算出、購入とリースの比較</small></li>
-          <li>オーナー収支計算・見積PDF出力<small>NOI・返済後CF・CCR、PDF／CSV出力</small></li>
-          <li>財務設計資料・スキーム構造設計<small>BS影響概算、リース会計、SPC・運営会社・ファンドの比較</small></li>
-          <li>取扱案件の一覧と概要<small>開発案件・M&amp;A案件を、所在地・名称などを伏せた状態で閲覧</small></li>
-        </ul>
-      </div>
-      <div class="col nda">
-        <span class="tag">秘密保持契約（NDA）の締結後に表示</span>
-        <h3>開発案件・M&amp;A案件の詳細</h3>
-        <ul>
-          <li>所在地・地番・名称<small>計画地、対象施設・対象会社の特定につながる情報</small></li>
-          <li>図面・写真・周辺地図<small>地積測量図、配置図、施設写真など</small></li>
-          <li>収支・価格・譲渡条件<small>賃料、事業収支、譲渡対価の目安など</small></li>
-          <li>締結は案件ごと、Web上で約3分<small>会社情報の入力、メール確認、電子署名。契約書PDFをメールで送付</small></li>
-          <li>2件目以降は同じ解除キー<small>締結済みの会社は入力なしで追加の締結ができ、同じ解除キーで閲覧</small></li>
-        </ul>
-      </div>
-    </div>
-    <div class="flow">
-      <div><b>01</b>会員登録（無料）</div>
-      <div><b>02</b>ツールの利用、案件の概要を閲覧</div>
-      <div><b>03</b>検討する案件で秘密保持契約を締結</div>
-      <div><b>04</b>解除キーで案件の詳細を表示</div>
-    </div>
-    <div class="act" data-auth="logged-out"><a class="regbtn" href="register.html">会員登録（無料）</a><a class="reglink" href="login.html">ログイン</a><a class="reglink" href="guide/">登録方法・操作の説明（ご利用ガイド）</a></div>
-  </div>
-</section>
-
-
-<section class="launcher" id="menu">
-  <div class="wrap">
-    <div class="ey">Menu</div>
-    <h2>案件・機能の一覧</h2>
-    <div class="lc-tabs">
-      <button class="lc-tab on" data-f="all">すべて</button>
-      <button class="lc-tab" data-f="case">案件</button>
-      <button class="lc-tab" data-f="tool">ツール</button>
-      <button class="lc-tab" data-f="svc">サービス</button>
-      <button class="lc-tab" data-f="acct">会員・問合せ</button>
-    </div>
-
-    <div class="lc-head" data-g="case">開発案件</div>
-    <div class="lc-grid" data-g="case">
-      <a class="lc lc-img" href="listings/murakami/" data-g="case">
-        <div class="ph"><img src="listings/murakami/aerial.jpg" alt="村上3街区 複合ヘルスケア開発"><span class="ph-t">PASSWORD</span></div>
-        <div class="tx"><b>村上3街区 複合ヘルスケア開発</b><i>Murakami Block 3 · Chiba Yachiyo</i><span>敷地12,429㎡／介護2棟・GH・デイ・クリニック・商業／運営事業者募集</span></div>
-      </a>
-    </div>
-
-    <div class="lc-head" data-g="case">M&amp;A案件</div>
-    <div class="lc-grid lc-sm" data-g="case">
-      <a class="lc" href="listings/nursing2/" data-g="case"><em>M&amp;A — Tokyo · East 23 Wards</em><b>新築 医療対応型有料老人ホーム 2棟</b><span>合計145室・2025-26年竣工／賃借運営者募集・取得提案</span><i class="bdg">PASSWORD</i></a>
-    </div>
-
-    <div class="lc-head" data-g="tool">ツール</div>
-    <div class="lc-grid lc-sm" data-g="tool">
-      <a class="lc" href="members/estimate-development.html" data-g="tool"><em>01 — Simulator</em><b>開発費シミュレーター</b><span>施設種別と入居者数から面積・建築費・投資額を概算</span><i class="bdg">会員</i></a>
-      <a class="lc" href="members/service-equipment.html" data-g="tool"><em>02 — Equipment</em><b>什器備品＋リース設計</b><span>数量の自動算出、購入とリースの比較</span><i class="bdg">会員</i></a>
-      <a class="lc" href="members/estimate-development.html#income" data-g="tool"><em>03 — Income</em><b>オーナー収支計算</b><span>NOI・返済後CF・CCRを融資条件を変えて試算</span><i class="bdg">会員</i></a>
-      <a class="lc" href="members/estimate-development.html#export" data-g="tool"><em>04 — Export</em><b>見積PDF出力</b><span>概算サマリー・設備明細・収支をPDF／CSVで出力</span><i class="bdg">会員</i></a>
-      <a class="lc" href="members/scheme-structure.html#financial" data-g="tool"><em>05 — Financial</em><b>財務設計資料</b><span>BS影響概算・リース会計（IFRS16／ASC842）</span><i class="bdg">会員</i></a>
-      <a class="lc" href="members/scheme-structure.html" data-g="tool"><em>06 — Scheme</em><b>スキーム構造設計</b><span>SPC・運営会社・ファンドの三層構造を比較</span><i class="bdg">会員</i></a>
-      <a class="lc" href="lp-mci.html" data-g="tool"><em>07 — Market</em><b>MCI 建築コスト指数</b><span>8指標を加重平均した建築コスト倍率を日次更新</span></a>
-      <a class="lc" href="area/" data-g="tool"><em>08 — Area</em><b>全国エリア調査</b><span>ハザード・周辺の医療介護施設・水害対策を全国で確認</span><i class="bdg">登録なしで利用可</i></a>
-    </div>
-
-    <div class="lc-head" data-g="svc">サービス</div>
-    <div class="lc-grid lc-sm" data-g="svc">
-      <a class="lc" href="members/service-development.html" data-g="svc"><em>Development</em><b>開発サービス</b><span>企画・設計・施工・運営までの一気通貫</span><i class="bdg">会員</i></a>
-      <a class="lc" href="service.html" data-g="svc"><em>Overview</em><b>サービス紹介</b><span>GMS Developmentでできること</span></a>
-      <a class="lc" href="hearing/" data-g="svc"><em>Hearing</em><b>ヒアリングシート</b><span>土地・事業の条件を入力して相談</span></a>
-    </div>
-
-    <div class="lc-head" data-g="acct">ツール・お問い合わせ</div>
-    <div class="lc-grid lc-sm" data-g="acct">
-      <a class="lc" href="members/index.html" data-g="acct"><em>Tools</em><b>ツール</b><span>会員登録（無料）でシミュレーション等の全機能を利用</span><i class="bdg">会員</i></a>
-      <a class="lc" href="contact/" data-g="acct"><em>Contact</em><b>お問い合わせ</b><span>案件の相談・資料請求</span></a>
-    </div>
-  </div>
-</section>
-
-<div class="regband" data-auth="logged-out"><div class="wrap"><p>ツールは<b>会員登録（無料）</b>で回数の制限なく利用可能。</p><div><a class="regbtn" href="register.html">会員登録（無料）</a><a class="reglink" href="login.html">ログイン</a></div></div></div>
-
-
-
-<section class="mna">
-  <div class="wrap">
-    <div class="phead">
-      <h3>Business Succession &amp; M&amp;A<span class="jp">介護・医療｜事業承継・M&amp;A</span></h3>
-      <span>Confidential · 個別相談</span>
-    </div>
-    <div class="mna-box">
-      <div>
-        <h4>事業を、次の運営へ。<br>承継・譲渡の設計まで。</h4>
-        <p>介護・医療分野の事業譲渡／株式譲渡を、財務分析・スキーム設計・バリュエーションまで一貫して支援。赤字・廃業寸前でも、残る価値から出口を設計します。募集・ご相談は承継再生型M&amp;Aの専門窓口「Re-Bridge」へ。</p>
-        <a class="more" href="https://rebridge.115en.com/">Re-Bridge（承継再生型M&amp;A）へ &rarr;</a>
-      </div>
-      <div class="mna-tags">
-        <div><span class="k">領域</span>有料老人ホーム・住宅型・サ高住</div>
-        <div><span class="k">領域</span>訪問・通所など介護事業所</div>
-        <div><span class="k">領域</span>医療法人・クリニックの承継</div>
-        <div><span class="k">設計</span>事業譲渡／株式譲渡の比較・試算</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="regband" data-auth="logged-out"><div class="wrap"><p>案件の概要は<b>会員登録（無料）</b>で閲覧可能。詳細は案件ごとの秘密保持契約の締結後に表示。</p><div><a class="regbtn" href="register.html">会員登録（無料）</a><a class="reglink" href="login.html">ログイン</a></div></div></div>
-
-<section class="dev" id="develop">
-  <div class="wrap">
-    <div class="ey">The Process</div>
-    <h2>開発を、設計する。</h2>
-    <p class="lead">物件で掴み、その土地・事業を「どう建て、どう持つか」まで試算する。土地を売るだけの仲介ではなく、開発シミュレーションと財務設計まで地続きでつなぐ——ここが私たちの差です。</p>
-    <div class="flow">
-      <a class="step" href="#menu">
-        <div class="n">01</div>
-        <h4>物件・案件</h4>
-        <p>開発用地、または介護・医療のM&amp;A案件を選ぶ。すべての起点。</p>
-        <span class="pill">公開</span>
-      </a>
-      <a class="step" href="service.html">
-        <div class="n">02</div>
-        <h4>開発シミュレーション</h4>
-        <p>用途地域・容積から事業規模・概算事業費・収支を試算。簡易はどなたでも。</p>
-        <span class="pill">簡易は無料</span>
-      </a>
-      <a class="step" href="hearing/">
-        <div class="n">03</div>
-        <h4>ヒアリング</h4>
-        <p>規模・要件・資金計画など条件を整理し、計画の精度を上げる。</p>
-        <span class="pill">相談</span>
-      </a>
-      <a class="step" href="members/index.html">
-        <div class="n">04</div>
-        <h4>見積・財務設計</h4>
-        <p>事業費見積に加え、BS影響・リース仕訳まで。持ち方の出口を設計。</p>
-        <span class="pill gate">会員</span>
-      </a>
-    </div>
-    <div class="cta-row">
-      <a href="service.html" class="btn fill">開発サービス・MCIを見る &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<div class="regband" data-auth="logged-out"><div class="wrap"><p>開発費の概算・収支・スキームの試算は<b>会員登録（無料）</b>から。</p><div><a class="regbtn" href="register.html">会員登録（無料）</a><a class="reglink" href="login.html">ログイン</a></div></div></div>
-
-<section class="mci">
-  <div class="wrap">
-    <div class="ey">Live Market Data</div>
-    <h2>建築コスト指数を、リアルタイムで追跡</h2>
-    <p class="lead">為替・資源・株価・金利の8指標を加重平均し、2022年基準の建築コスト倍率を日次で自動更新。構造別の差も一目で確認できます。</p>
-    <div class="shot"><img src="img/feat-mci.png" alt="MCI — Macro Construction Index"></div>
-    <p class="cap">MCI（Macro Construction Index）— 弊社が独自に開発・算出するマクロ建設コスト指数</p>
-  </div>
-</section>
-
-<section class="tools">
-  <div class="wrap">
-    <div class="ey">Tools</div>
-    <h2>開発支援ツール</h2>
-    <p class="lead">土地取得から建築費概算、什器・リース設計、収支、財務・スキーム設計まで。開発の意思決定をデータで裏付けます。</p>
-    <div class="tgrid">
-      <div class="tcard"><div class="timg"><img src="img/feat-01.png" alt="開発費シミュレーター"></div><div class="tbody"><div class="tnum">01 — Simulator</div><h4>開発費シミュレーター</h4><p>施設種別＋入居者数から面積→建築費→投資額を自動概算。47都道府県の建築単価に対応し、MCIで日次補正。構造・階数・用途係数を反映した実勢ベースの概算を瞬時に。</p><div class="ttags"><span class="ttag">47都道府県</span><span class="ttag">4構造対応</span><span class="ttag">MCI連動</span></div></div></div>
-      <div class="tcard"><div class="timg"><img src="img/feat-02.png" alt="什器備品＋リース設計"></div><div class="tbody"><div class="tnum">02 — Equipment</div><h4>什器備品＋リース設計</h4><p>必要な什器備品を統合マスタから一括選定。入居者数に応じて数量を自動算出し、購入・リースの比較やカテゴリ別の費用概算を表示。3グレード対応。</p><div class="ttags"><span class="ttag">統合マスタ</span><span class="ttag">リース比較</span><span class="ttag">3グレード</span></div></div></div>
-      <div class="tcard"><div class="timg"><img src="img/feat-03.png" alt="オーナー収支計算"></div><div class="tbody"><div class="tnum">03 — Income</div><h4>オーナー収支計算</h4><p>NOI利回り・表面利回り・返済後CF・CCR（自己資金利回り）を自動算出。融資条件（LTV・金利・期間）を変えて収支への影響を瞬時にシミュレーション。</p><div class="ttags"><span class="ttag">NOI/CCR</span><span class="ttag">融資条件可変</span></div></div></div>
-      <div class="tcard"><div class="timg"><img src="img/feat-04.png" alt="見積PDF出力"></div><div class="tbody"><div class="tnum">04 — Export</div><h4>見積PDF出力</h4><p>概算サマリー・設備明細・収支計算をPDF/CSVで出力。社内稟議や金融機関への概算資料にそのまま活用。フェーズ別・構造別比較表も含む詳細形式。</p><div class="ttags"><span class="ttag">会員</span><span class="ttag">PDF/CSV</span></div></div></div>
-      <div class="tcard"><div class="timg"><img src="img/feat-05.png" alt="財務設計資料"></div><div class="tbody"><div class="tnum">05 — Financial</div><h4>財務設計資料</h4><p>BS影響概算表・リース会計設計（IFRS16/ASC842対応）を自動生成。オンバランス・オフバランス・SPC分離の3パターンを比較し財務インパクトを可視化。</p><div class="ttags"><span class="ttag">会員</span><span class="ttag">IFRS16</span><span class="ttag">BS影響概算</span></div></div></div>
-      <div class="tcard"><div class="timg"><img src="img/feat-06.png" alt="スキーム構造設計"></div><div class="tbody"><div class="tnum">06 — Scheme</div><h4>スキーム構造設計</h4><p>三層構造（資産保有SPC＋運営会社＋投資ファンド）による可変型スキーム。保有形態の違いによる税務・会計・ガバナンスへの影響を比較し最適化。</p><div class="ttags"><span class="ttag">会員</span><span class="ttag">SPC</span><span class="ttag">全パターン対応</span></div></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="regband" data-auth="logged-out"><div class="wrap"><p>開発支援ツールはすべて<b>会員登録（無料）</b>で利用可能。</p><div><a class="regbtn" href="register.html">会員登録（無料）</a><a class="reglink" href="login.html">ログイン</a></div></div></div>
-
-<section class="strip" id="contact">
-  <div class="wrap">
-    <div class="grid2">
-      <div>
-        <div class="ey">For Developers, Operators &amp; Investors</div>
-        <h3>それぞれのまちに、<br>次の使い道を。</h3>
-        <p>全国の開発用地の売買、介護・医療事業のM&amp;A・事業承継、開発の事業性検討まで。物件のご相談・現地のご案内、国内外の事業者・ファンドからのお問い合わせも承ります。</p>
-      </div>
-      <div class="contact-card">
-        <div class="lbl">Inquiries · お問い合わせ</div>
-        <table>
-          <tr><th>取扱</th><td>株式会社GMS</td></tr>
-          <tr><th>担当</th><td>大下 甚</td></tr>
-          <tr><th>連絡先</th><td><a href="mailto:info@115en.com">info@115en.com</a></td></tr>
-        </table>
-        <a class="mail" href="contact/">Send Inquiry &rarr;</a>
-        <a class="mail" href="company/" style="margin-left:8px">会社概要 &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="links">
-    <a href="#menu">取扱案件</a>
-    <a href="listings/">案件一覧</a>
-    <a href="#develop">開発を設計する</a>
-    <a href="contact/">相談する</a>
-    <a href="company/">会社概要</a>
-    <a href="privacy.html">プライバシーポリシー</a>
-  </div>
-  <div class="i">
-    取扱：株式会社GMS／ 〒176-0013 東京都練馬区豊玉中三丁目7番5号<br>
-    担当：大下 甚 ／ info@115en.com ／ 各物件の宅地建物取引業免許・取引態様は各物件ページに記載
-  </div>
-  <p class="note">※ 掲載の画像は完成予想イメージ（CG）を含みます。建物の形状・規模・配置、土地の区画、前面道路、周辺の建物・街並み等は実際とは異なり、現況に存しないものを含みます。価格・面積・法令上の制限等は現時点の情報・計画上の想定に基づくもので、最新・正確な内容は各物件ページおよび取扱会社にてご確認ください。M&amp;A・事業承継案件は守秘のうえ個別にご案内します。</p>
-  <div class="cp">GMS Development · Japan / Worldwide · 2026</div>
-</footer>
-
-<script src="js/auth.js"></script>
-<script>
-  const h=document.getElementById('siteHeader');
-  if(h){const onScroll=()=>h.classList.toggle('scrolled',window.scrollY>window.innerHeight-120);window.addEventListener('scroll',onScroll);onScroll();}
-  if(typeof onAuthReady==='function'){onAuthReady(function(user){if(typeof updateAuthUI==='function')updateAuthUI(user);});}
-  var burger=document.getElementById('burger'), mnav=document.getElementById('mnav');
-  if(burger&&mnav){
-    burger.addEventListener('click',function(){var o=mnav.classList.toggle('open');document.body.classList.toggle('mnav-open',o);burger.setAttribute('aria-expanded',o?'true':'false');});
-    mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mnav.classList.remove('open');document.body.classList.remove('mnav-open');burger.setAttribute('aria-expanded','false');});});
-  }
-  (function(){var KEY='tamj_listings_unlock';var locked=document.getElementById('propLocked');var cards=document.querySelectorAll('.propcard');try{if(sessionStorage.getItem(KEY)==='1'){if(locked)locked.style.display='none';cards.forEach(function(c){c.style.display='';});}}catch(e){}})();
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
-  });
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});})();
 </script>
 <script src="/js/admin-bar.js"></script>
-<script src="/js/listing-status.js"></script>
 <script src="/js/header-auth.js"></script>
-</body>
-</html>
+<script src="/js/mci.js?v=20261217a"></script><script>
+MCI.load().then(function(m){var v=m.mci,p=(v-1)*100;
+document.getElementById('mciV').textContent=v.toFixed(3);
+document.getElementById('mciP').textContent=(p>=0?'+':'')+p.toFixed(1)+'%（2022年4月比）';
+document.getElementById('mciD').textContent=' 更新 '+m.date;
+document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#ff500b');
+var c='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;c+='<span class="chip">'+k+' <b class="'+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</b></span>'});document.getElementById('mciC').innerHTML=c;}).catch(function(){});
+</script><script src="/js/prices.js?v=20261217a"></script><script>PRICES.mount(document.getElementById("prices"))</script><script src="/js/listing-status.js"></script></body></html>

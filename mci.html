@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCI 建築コスト指数｜GMS DEVELOP</title>
+<meta name="description" content="建築費を動かす8つの市場データを毎日ひとつの数字に。マンション・一戸建て・ガソリン・銅・住宅ローンの2000年からの値段と2030年の試算。">
+<meta property="og:title" content="MCI 建築コスト指数｜GMS DEVELOP"><meta property="og:description" content="建築費を動かす8つの市場データを毎日ひとつの数字に。マンション・一戸建て・ガソリン・銅・住宅ローンの2000年からの値段と2030年の試算。"><meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=20261217a">
+
+</head><body>
+<header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html" class="on">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+<main>
+<section class="hero"><div class="wrap">
+<div><div class="ey">MACRO CONSTRUCTION INDEX</div>
+<h1>MCI.<small>建築費を動かす8つの市場データを、ひとつの数字に。</small></h1>
+<p class="lead">2022年4月を1.000として毎日計算。1.200なら、2022年4月より建築コストの圧力が2割高い状態。開発費シミュレーターの建築単価はこの数字で補正。</p>
+<div class="cta"><a class="btn a" href="/members/service-development.html">MCIで開発費を試算</a></div></div>
+<a class="mcicard rv" href="/mci.html" style="text-decoration:none;display:block">
+<div class="t"><span>MCI · 建築コスト指数</span><span class="live">LIVE</span></div>
+<div class="v en" id="mciV">—</div>
+<div class="p en" id="mciP">—</div>
+<div class="d">2022年4月を1.000として、建築費を動かす8つの市場データから毎日計算。<span id="mciD"></span></div>
+<div id="mciS"></div>
+<div class="chips" id="mciC"></div></a>
+</div><svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none"><polyline fill="none" stroke="#ff500b" stroke-width="3" points="0,40 760,40 790,40 808,6 830,58 846,24 860,40 1200,40"/></svg></section>
+
+<section class="sec"><div class="wrap">
+<div class="eh rv"><span class="num">01 — INDICATORS</span><h2>8<br>INDICATORS.</h2><p>為替・資材・エネルギー・株価・金利。2022年4月と比べたMCIへの効き方（1指標±60%まで）と、直近30日の推移。</p></div>
+<div class="grid g4" id="inds"></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+<div class="eh rv"><span class="num">02 — STRUCTURE</span><h2>BY<br>STRUCTURE.</h2><p>構造で効き方が違う。木造は木材・金利、鉄骨は鉄鋼・銅、RCは為替・中国材の影響が大きい。</p></div>
+<div class="grid g4" id="sts"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="eh rv"><span class="num">03 — PRICE</span><h2>PRICE<br>CHANGES.</h2><p>MCIが効くモノの値段。2000年・2010年・2020年・いま・2030年（試算）。</p></div>
+<div id="prices"></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+<div class="eh rv"><span class="num">04 — METHOD</span><h2>HOW IT'S<br>MADE.</h2></div>
+<div class="grid g3">
+<div class="card rv"><span class="n">BASE</span><h3>2022年4月＝1.000</h3><p>各指標の2022年4月の値を基準に、上がった分・下がった分を重みづけして足す。</p></div>
+<div class="card rv"><span class="n">LIMIT</span><h3>行き過ぎを抑える</h3><p>1つの指標の影響は±60%まで、全体は±35%まで。1つの相場だけで結果が振れないように。</p></div>
+<div class="card rv"><span class="n">DAILY</span><h3>毎朝 自動更新</h3><p>市場データを毎日取得して計算し直す。開発費シミュレーターにもそのまま反映。</p></div>
+</div>
+<p class="muted rv" style="font-size:12.5px;margin-top:18px">MCIは弊社が独自に計算する参考指標で、公的な統計や将来の価格を保証するものではありません。各指標は公開市場の価格（一部は代替となる指標）を使用。</p>
+</div></section>
+</main><footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+<script src="/js/auth.js"></script>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});})();
+</script>
+<script src="/js/admin-bar.js"></script>
+<script src="/js/header-auth.js"></script>
+<script src="/js/mci.js?v=20261217a"></script><script>
+MCI.load().then(function(m){var v=m.mci,p=(v-1)*100;
+document.getElementById('mciV').textContent=v.toFixed(3);
+document.getElementById('mciP').textContent=(p>=0?'+':'')+p.toFixed(1)+'%（2022年4月比）';
+document.getElementById('mciD').textContent=' 更新 '+m.date;
+document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#ff500b');
+var c='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;c+='<span class="chip">'+k+' <b class="'+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</b></span>'});document.getElementById('mciC').innerHTML=c;}).catch(function(){});
+</script><script>
+MCI.load().then(function(m){var L=MCI.LABEL,B=MCI.CFG.base,W=MCI.CFG.w,h='';
+var order=Object.keys(W).sort(function(a,b){return W[b]-W[a]});
+order.forEach(function(k,i){var cur=m.cur[k],r=m.used[k],q=(r-1)*100,lvl=i<3?'大':i<6?'中':'小';
+var sp=MCI.spark(m.hist.map(function(x){return x.v[k]}),200,34,'#111');
+h+='<div class="ind rv in"><div class="k"><span>'+L[k][0]+'</span><b>影響 '+lvl+'</b></div><div class="v">'+(cur!=null?(+cur).toLocaleString('ja-JP',{maximumFractionDigits:3}):'—')+' <small style="font-size:11px;color:#6b6b6b">'+L[k][1]+'</small></div><div class="c '+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</div>'+sp+'</div>'});
+document.getElementById('inds').innerHTML=h;
+var s='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;s+='<div class="ind rv in"><div class="k"><span>'+k+'</span><b>建物全体</b></div><div class="v">'+m.st[k].toFixed(3)+'</div><div class="c '+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</div></div>'});
+document.getElementById('sts').innerHTML=s;}).catch(function(){document.getElementById('inds').innerHTML='<p class="muted">市場データを読み込めませんでした。</p>'});
+</script><script src="/js/prices.js?v=20261217a"></script><script>PRICES.mount(document.getElementById("prices"))</script></body></html>

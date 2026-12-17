@@ -65,6 +65,7 @@
             body:not(.preview-open) .preview-overlay{display:none!important}
         }
     </style>
+<link rel="stylesheet" href="/css/fonts.css?v=20261217a">
 </head>
 <body>
     <header id="siteHeader">
@@ -928,9 +929,10 @@
     </script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="/js/export-gate.js"></script>
 <script src="../js/auth.js"></script>
     <script src="../js/plan-gate.js"></script>
-<script>requireAuth();handlePaymentSuccess();</script>
+<script>document.body.classList.add('auth-ready');if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});handlePaymentSuccess();</script>
 <script src="/js/admin-bar.js"></script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>売り手の登録｜M&A EXCHANGE</title>
+<meta name="description" content="会社・事業の売り手として登録（無料）。審査のあと社名を伏せて掲載。">
+<meta property="og:title" content="売り手の登録｜M&A EXCHANGE"><meta property="og:description" content="会社・事業の売り手として登録（無料）。審査のあと社名を伏せて掲載。"><meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=20261217a">
+
+</head><body>
+<header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/" class="on">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+<main>
+<section class="ph1"><div class="wrap"><div class="ey">M&amp;A EXCHANGE · SELL</div><h1>SELL.<small>売り手の登録（無料）</small></h1><p>会社・事業の情報と希望条件を登録。審査のあと、社名・所在地を伏せて掲載する。売る予定がなくても登録できる。</p></div></section>
+<section class="sec" style="padding-top:44px"><div class="wrap" style="max-width:900px">
+<div id="gate"></div>
+<form class="fm" id="f" style="display:none" novalidate>
+<div id="fixNote"></div>
+<fieldset><legend>COMPANY｜会社（非公開）</legend>
+<div class="r2"><div><label>法人番号<small>13桁・任意</small></label><input name="corporate_no" inputmode="numeric" maxlength="13" placeholder="1234567890123"></div><div><label>商号（会社名）<small>必須</small></label><input name="company_name" required></div></div>
+<label>所在地<small>必須</small></label><input name="address" required placeholder="都道府県から">
+<div class="r2"><div><label>代表者名</label><input name="rep_name"></div><div><label>電話</label><input name="phone" inputmode="tel"></div></div>
+<div class="r3"><div><label>担当者名<small>必須</small></label><input name="contact_name" required></div><div><label>役職</label><input name="contact_role"></div><div><label>あなたの権限<small>必須</small></label><select name="authority" required><option value="">選ぶ</option><option>代表取締役・理事長</option><option>株主（持分の保有者）</option><option>代表者から委任を受けた者</option><option>破産管財人・清算人</option></select></div></div>
+</fieldset>
+<fieldset><legend>DEAL｜希望条件</legend>
+<div class="r2"><div><label>譲渡の形<small>必須</small></label><select name="deal" required id="sDeal"></select></div><div><label>募集の仕方</label><select name="mode"><option>条件を出して募集</option><option>非公開で参考価格だけ知りたい</option><option>QUICK EXIT（撤退・短期の募集）</option></select></div></div>
+<div class="r3"><div><label>希望価格</label><input name="price_hope" placeholder="例：5,000万円／相談"></div><div><label>最低価格<small>非公開</small></label><input name="price_min" placeholder="買い手には見せない"></div><div><label>希望の時期</label><input name="deadline" type="date"></div></div>
+<label>条件</label><div style="display:flex;flex-wrap:wrap;gap:6px 18px" id="cond"></div>
+</fieldset>
+<fieldset><legend>PUBLIC｜掲載してよい概要（社名は出さない）</legend>
+<div class="r2"><div><label>業種<small>必須</small></label><select name="industry" required id="sInd"></select></div><div><label>都道府県<small>必須</small></label><select name="pref" required id="sPref"></select></div></div>
+<div class="r3"><div><label>売上<small>必須</small></label><select name="sales_band" required id="sSales"></select></div><div><label>営業利益<small>必須</small></label><select name="profit_band" required id="sProfit"></select></div><div><label>従業員</label><select name="staff_band" id="sStaff"></select></div></div>
+<label>概要<small>必須・400字まで。社名・住所・個人名は書かない</small></label><textarea name="summary" maxlength="400" required placeholder="例：看護師18名。利用者の約6割が医療保険。代表の引退に伴う譲渡。"></textarea>
+</fieldset>
+<fieldset><legend>FINANCIAL｜財務（万円・直近3期）</legend>
+<div style="overflow-x:auto"><table class="tbl" id="fin"><thead><tr><th>決算期</th><th>売上</th><th>営業利益</th><th>経常利益</th><th>純資産</th><th>有利子負債</th><th>現預金</th></tr></thead><tbody></tbody></table></div>
+<label>資料<small>決算書・試算表など。PDF・CSV・Excel・JPG・PNG、1ファイル4MB・10件まで</small></label><input type="file" id="docs" multiple accept=".pdf,.csv,.xlsx,.xls,.jpg,.jpeg,.png">
+<div id="have"></div>
+<label>補足<small>非公開</small></label><textarea name="notes" placeholder="借入・保証・係争・許認可・賃貸借など、審査で伝えておきたいこと"></textarea>
+</fieldset>
+<label class="chk"><input type="checkbox" name="consent_authority">この会社・事業を売る（または登録する）権限がある、または権限者の同意を得ている</label>
+<label class="chk"><input type="checkbox" name="consent_review">審査のため運営者が内容と資料を確認し、承認した匿名の概要だけを掲載することに同意する</label>
+<div id="out"></div>
+<button class="btn a" type="submit" id="sb" style="margin-top:14px">審査に送る</button>
+</form><p class="muted" style="font-size:12.5px;margin-top:14px">M&amp;A EXCHANGEは準備中のサービス。いま一覧に出ているのはすべて架空の案件（DEMO）。実案件の掲載は、法務の確認と審査のあとに始める。ここでの登録・希望は非拘束で、契約や譲渡を成立させるものではない。</p>
+</div></section></main><footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+<script src="/js/auth.js"></script>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});})();
+</script>
+<script src="/js/admin-bar.js"></script>
+<script src="/js/header-auth.js"></script>
+<script src="/ma/ma.js?v=20261217a"></script><script>
+(function(){var f=document.getElementById("f"),E=MA.esc,editId=new URLSearchParams(location.search).get("id")||"";
+document.getElementById("sDeal").innerHTML=MA.opts(MA.DEAL,"","選ぶ");document.getElementById("sInd").innerHTML=MA.opts(MA.IND,"","選ぶ");document.getElementById("sPref").innerHTML=MA.opts(MA.PREF,"","選ぶ");
+document.getElementById("sSales").innerHTML=MA.opts(MA.SALES,"","選ぶ");document.getElementById("sProfit").innerHTML=MA.opts(MA.PROFIT,"","選ぶ");document.getElementById("sStaff").innerHTML=MA.opts(MA.STAFF,"","選ぶ");
+var C=["雇用の継続","経営者保証の解除","引継ぎ期間あり","許認可の維持","賃貸借の引継ぎ","社名の継続","役員の継続"];
+document.getElementById("cond").innerHTML=C.map(function(c){return '<label class="chk" style="margin:0"><input type="checkbox" name="cond" value="'+c+'">'+c+'</label>'}).join("");
+var tb=document.querySelector("#fin tbody");for(var i=0;i<3;i++)tb.innerHTML+='<tr>'+["term","sales","op","ord","net_assets","debt","cash"].map(function(k){return '<td><input data-k="'+k+'" data-i="'+i+'" '+(k==="term"?'placeholder="'+(['2025年3月','2024年3月','2023年3月'][i])+'"':'inputmode="numeric"')+' style="min-width:92px;padding:8px"></td>'}).join("")+'</tr>';
+var g=document.getElementById("gate");
+if(!MA.tok()){g.innerHTML=MA.loginBox();return}
+MA.call("GET","/api/ma/me").then(function(me){if(me._status===401){g.innerHTML=MA.loginBox();return}if(me.error){g.innerHTML='<div class="msg ng">'+MA.err(me)+'</div>';return}
+f.style.display="";if(editId)MA.call("GET","/api/ma/my-listing?id="+encodeURIComponent(editId)).then(fill)});
+function fill(j){if(!j.item)return;var x=j.item;
+document.getElementById("fixNote").innerHTML='<div class="msg '+(x.status==="NEED_FIX"?"ng":"ok")+'"><b>'+E(x.id)+'</b>｜'+E(MA.ST[x.status]||x.status)+(x.review_note?'<br>'+E(x.review_note):'')+'</div>';
+["corporate_no","company_name","address","rep_name","phone","contact_name","contact_role","authority","deal","mode","price_hope","price_min","deadline","industry","pref","sales_band","profit_band","staff_band","summary","notes"].forEach(function(k){if(f.elements[k])f.elements[k].value=x[k]||""});
+var cond=[];try{cond=JSON.parse(x.cond_json||"[]")}catch(_){}f.querySelectorAll('input[name=cond]').forEach(function(c){c.checked=cond.indexOf(c.value)>=0});
+var fin=[];try{fin=JSON.parse(x.fin_json||"[]")}catch(_){}fin.forEach(function(y,i){Object.keys(y).forEach(function(k){var el=f.querySelector('[data-k="'+k+'"][data-i="'+i+'"]');if(el&&y[k]!=null)el.value=y[k]})});
+if(!["REVIEW","NEED_FIX"].includes(x.status)){document.getElementById("sb").disabled=true;document.getElementById("sb").textContent="審査が進んでいるため変更できません"}}
+function b64(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result))};r.onerror=rej;r.readAsDataURL(file)})}
+var MIME={pdf:"application/pdf",csv:"text/csv",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",xls:"application/vnd.ms-excel",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png"};
+f.onsubmit=async function(e){e.preventDefault();var o=document.getElementById("out"),sb=document.getElementById("sb");o.innerHTML="";
+var d={id:editId};["corporate_no","company_name","address","rep_name","phone","contact_name","contact_role","authority","deal","mode","price_hope","price_min","deadline","industry","pref","sales_band","profit_band","staff_band","summary","notes"].forEach(function(k){d[k]=f.elements[k].value});
+d.cond=[].map.call(f.querySelectorAll('input[name=cond]:checked'),function(c){return c.value});
+d.fin=[0,1,2].map(function(i){var y={};["term","sales","op","ord","net_assets","debt","cash"].forEach(function(k){y[k]=f.querySelector('[data-k="'+k+'"][data-i="'+i+'"]').value});return y}).filter(function(y){return y.term||y.sales});
+d.consent_authority=f.elements.consent_authority.checked;d.consent_review=f.elements.consent_review.checked;
+var files=[].slice.call(document.getElementById("docs").files);
+for(var i=0;i<files.length;i++){var ext=(files[i].name.split(".").pop()||"").toLowerCase();if(!MIME[ext]){o.innerHTML='<div class="msg ng">'+E(files[i].name)+'：PDF・CSV・Excel・JPG・PNGのみ</div>';return}if(files[i].size>4*1024*1024){o.innerHTML='<div class="msg ng">'+E(files[i].name)+'：1ファイル4MBまで</div>';return}}
+sb.disabled=true;sb.textContent="送信中…";
+var r=await MA.call("POST","/api/ma/seller",d);
+if(!r.ok){o.innerHTML='<div class="msg ng">'+MA.err(r)+(r.field?"（"+E(r.field)+"）":"")+'</div>';sb.disabled=false;sb.textContent="審査に送る";return}
+var ng=[];for(var i=0;i<files.length;i++){var ext=files[i].name.split(".").pop().toLowerCase();var up=await MA.call("POST","/api/ma/doc",{listing_id:r.id,name:files[i].name,mime:MIME[ext],data:await b64(files[i])});if(!up.ok)ng.push(files[i].name+"："+MA.err(up))}
+f.innerHTML='<div class="msg ok"><b>審査に送った（'+E(r.id)+'）</b><br>運営者が内容と権限を確認する。結果はマイページとメールで知らせる。'+(ng.length?'<br>アップロードできなかった資料：'+E(ng.join("、")):"")+'</div><a class="btn" href="/ma/mypage.html">マイページへ</a>';scrollTo(0,0)}})();
+</script></body></html>

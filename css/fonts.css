@@ -1,0 +1,4 @@
+/* サイト全体の書体を 115en.com に合わせる（Archivo ＋ Zen Kaku Gothic New） */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+:root{--font-sans:"Archivo","Zen Kaku Gothic New",sans-serif;--font-serif:"Archivo","Zen Kaku Gothic New",sans-serif;--font-display:"Archivo","Zen Kaku Gothic New",sans-serif;--en:"Archivo",sans-serif;--jp:"Zen Kaku Gothic New",sans-serif}
+html body,html body *:not(code):not(pre):not(kbd):not(samp){font-family:"Archivo","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif!important}

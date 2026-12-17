@@ -24,6 +24,7 @@
 
 import { handleNda, handleNdaAdmin, NDA_ADMIN_HTML, masterToken } from "./nda.js";
 import { handleMembersAdmin, MEMBERS_HTML, ADMIN_NAV } from "./members.js";
+import { handleMa, handleMaAdmin, MA_ADMIN_HTML } from "./ma.js";
 
 const SELF = "https://develop-api.115en.com";
 const SITE = "https://develop.115en.com";
@@ -35,7 +36,7 @@ function cors(req){
   return {
     "Access-Control-Allow-Origin": o||"*",
     "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Vary": "Origin",
   };
 }
@@ -140,10 +141,12 @@ export default {
     if(m==="POST" && (path==="/api/inquiry"||path==="/inquiry")) return handleInquiry(req,env);
 
     if(path.startsWith("/api/nda/")) return handleNda(req,env,path,m,json,sendMail);
+    if(path.startsWith("/api/ma/")) return handleMa(req,env,path,m,json,sendMail);
 
     if(m==="GET" && path==="/admin") return page(ADMIN_HTML);
     if(m==="GET" && path==="/admin/nda") return page(NDA_ADMIN_HTML(SITE));
     if(m==="GET" && path==="/admin/members") return page(MEMBERS_HTML());
+    if(m==="GET" && path==="/admin/ma") return page(MA_ADMIN_HTML(ADMIN_NAV("ma")));
     if(m==="POST" && path==="/admin/login") return adminLogin(req,env);
     if(m==="POST" && path==="/admin/logout") return adminLogout(req,env);
     if(m==="GET" && path==="/admin/signout") return new Response(null,{status:303,headers:{Location:SITE+"/login.html?signout=1","Set-Cookie":"dv_admin=; HttpOnly; Secure; SameSite=Lax; Path=/admin; Max-Age=0"}});
@@ -269,6 +272,7 @@ async function adminApi(req,env,path,m){
 
   if(path.startsWith("/admin/api/members")){ const r=await handleMembersAdmin(req,env,path,m,json); if(r) return r; }
   if(path.startsWith("/admin/api/nda")){ const r=await handleNdaAdmin(req,env,path,m,json,sendMail); if(r) return r; }
+  if(path.startsWith("/admin/api/ma/")){ const r=await handleMaAdmin(req,env,path,m,json); if(r) return r; }
 
   if(m==="GET" && path==="/admin/api/list"){
     const r=await env.DB.prepare("SELECT id,name,company,kind,region,status,created_at FROM inquiries ORDER BY created_at DESC LIMIT 500").all();

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>買い手の登録｜M&A EXCHANGE</title>
+<meta name="description" content="M&A EXCHANGEの買い手として登録（無料）。">
+<meta property="og:title" content="買い手の登録｜M&A EXCHANGE"><meta property="og:description" content="M&A EXCHANGEの買い手として登録（無料）。"><meta property="og:type" content="website">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=20261217a">
+
+</head><body>
+<header class="sh"><div class="wrap">
+<a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b><span>LAND · COST · M&amp;A</span></a>
+<nav class="menu"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/" class="on">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a></nav>
+<div class="acts"><a class="btn o sm" href="/login.html" data-auth="logged-out">ログイン</a><a class="btn sm" href="/register.html" data-auth="logged-out">会員登録（無料）</a><a class="btn o sm" href="/members/account.html" data-auth="logged-in" style="display:none">マイページ</a></div>
+<button class="burger" id="burger" aria-label="メニュー" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mnav" id="mnav"><a href="/mci.html">MCI</a><a href="/service.html">シミュレーター</a><a href="/listings/">案件</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/area/">エリア調査</a><a href="/contact/">お問い合わせ</a><div class="row"><a class="btn o" href="/login.html">ログイン</a><a class="btn" href="/register.html">会員登録（無料）</a></div></div>
+<main>
+<section class="ph1"><div class="wrap"><div class="ey">M&amp;A EXCHANGE · BUY</div><h1>BUY.<small>買い手の登録（無料）</small></h1><p>希望の業種・地域・予算を登録。案件の詳細を希望するときに必要。売り手には、承認した相手にだけ会社名を伝える。</p></div></section>
+<section class="sec" style="padding-top:44px"><div class="wrap" style="max-width:900px">
+<div id="gate"></div>
+<form class="fm" id="f" style="display:none" novalidate>
+<div id="st"></div>
+<fieldset><legend>WHO｜買い手</legend>
+<div class="r2"><div><label>区分<small>必須</small></label><select name="kind" required><option value="">選ぶ</option><option>法人</option><option>個人</option></select></div><div><label>会社名<small>法人は必須</small></label><input name="org_name"></div></div>
+<div class="r3"><div><label>法人番号<small>任意</small></label><input name="corporate_no" inputmode="numeric" maxlength="13"></div><div><label>担当者名<small>必須</small></label><input name="contact_name" required></div><div><label>電話</label><input name="phone" inputmode="tel"></div></div>
+</fieldset>
+<fieldset><legend>WANT｜希望</legend>
+<div class="r2"><div><label>予算<small>必須</small></label><select name="budget" required id="bBud"></select></div><div><label>資金<small>必須</small></label><select name="funding" required><option value="">選ぶ</option><option>自己資金</option><option>金融機関の借入</option><option>ファンド・投資家</option><option>組み合わせ</option></select></div></div>
+<label>希望の業種<small>複数可</small></label><div style="display:flex;flex-wrap:wrap;gap:6px 18px" id="bInd"></div>
+<label>希望の地域</label><input name="prefs" placeholder="例：東京都、神奈川県、埼玉県">
+<label>目的<small>必須</small></label><textarea name="purpose" required placeholder="例：訪問看護の拠点を増やしたい。既存の介護事業との連携。"></textarea>
+<label>備考</label><textarea name="notes"></textarea>
+</fieldset>
+<label class="chk"><input type="checkbox" name="consent">登録内容の確認（本人・法人・資金）に協力し、入手した案件の情報を検討の目的以外に使わない</label>
+<div id="out"></div>
+<button class="btn a" type="submit" id="sb" style="margin-top:14px">登録する</button>
+</form><p class="muted" style="font-size:12.5px;margin-top:14px">M&amp;A EXCHANGEは準備中のサービス。いま一覧に出ているのはすべて架空の案件（DEMO）。実案件の掲載は、法務の確認と審査のあとに始める。ここでの登録・希望は非拘束で、契約や譲渡を成立させるものではない。</p>
+</div></section></main><footer class="sf"><div class="wrap">
+<div><a class="logo" href="/"><b>GMS<i>.</i>DEVELOP</b></a><p class="muted" style="font-size:13px;margin:10px 0 0">株式会社GMS 不動産開発<br>info@115en.com</p></div>
+<div><h5>TOOLS</h5><a href="/mci.html">MCI 建築コスト指数</a><a href="/service.html">シミュレーター</a><a href="/area/">全国エリア調査</a><a href="/pricing.html">料金</a></div>
+<div><h5>DEALS</h5><a href="/listings/">案件一覧</a><a href="/ma/">M&amp;A EXCHANGE</a><a href="/hearing/">ヒアリングシート</a><a href="/guide/">ご利用ガイド</a></div>
+<div><h5>COMPANY</h5><a href="/company/">会社概要</a><a href="/contact/">お問い合わせ</a><a href="/privacy.html">プライバシーポリシー</a><a href="https://115en.com/">115en.com</a></div>
+<p class="note">掲載の画像は完成予想イメージ（CG）を含みます。価格・面積・法令上の制限等は計画上の想定で、最新・正確な内容は各案件ページと取扱会社で確認してください。MCI・試算の数値は参考値で、将来の価格を保証するものではありません。</p>
+<div class="cp"><span>© 2026 GMS,K.K.</span><span>develop.115en.com</span></div>
+</div></footer>
+<script src="/js/auth.js"></script>
+<script>
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mnav');if(b&&m)b.onclick=function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)});})();
+</script>
+<script src="/js/admin-bar.js"></script>
+<script src="/js/header-auth.js"></script>
+<script src="/ma/ma.js?v=20261217a"></script><script>
+(function(){var f=document.getElementById("f"),E=MA.esc,g=document.getElementById("gate");
+document.getElementById("bBud").innerHTML=MA.opts(MA.BUDGET,"","選ぶ");
+document.getElementById("bInd").innerHTML=MA.IND.map(function(c){return '<label class="chk" style="margin:0"><input type="checkbox" name="ind" value="'+c+'">'+c+'</label>'}).join("");
+if(!MA.tok()){g.innerHTML=MA.loginBox();return}
+MA.call("GET","/api/ma/me").then(function(me){if(me._status===401){g.innerHTML=MA.loginBox();return}if(me.error){g.innerHTML='<div class="msg ng">'+MA.err(me)+'</div>';return}f.style.display="";var b=me.buyer;if(!b)return;
+document.getElementById("st").innerHTML='<div class="msg ok"><b>'+E(b.id)+'</b>｜'+E(MA.ST[b.status]||b.status)+(b.review_note?'<br>'+E(b.review_note):'')+'</div>';
+["kind","org_name","corporate_no","contact_name","phone","budget","funding","prefs","purpose","notes"].forEach(function(k){if(f.elements[k])f.elements[k].value=b[k]||""});
+var ind=String(b.industries||"").split("、");f.querySelectorAll("input[name=ind]").forEach(function(c){c.checked=ind.indexOf(c.value)>=0});document.getElementById("sb").textContent="更新する"});
+f.onsubmit=async function(e){e.preventDefault();var o=document.getElementById("out"),sb=document.getElementById("sb");var d={};["kind","org_name","corporate_no","contact_name","phone","budget","funding","prefs","purpose","notes"].forEach(function(k){d[k]=f.elements[k].value});
+d.industries=[].map.call(f.querySelectorAll("input[name=ind]:checked"),function(c){return c.value}).join("、");d.consent=f.elements.consent.checked;sb.disabled=true;
+var r=await MA.call("POST","/api/ma/buyer",d);sb.disabled=false;if(!r.ok){o.innerHTML='<div class="msg ng">'+MA.err(r)+(r.field?"（"+E(r.field)+"）":"")+'</div>';return}
+var back=new URLSearchParams(location.search).get("return");f.innerHTML='<div class="msg ok"><b>登録した（'+E(r.id)+'）</b><br>運営者が内容を確認する。案件の詳細はすぐに希望できる。</div>'+(back&&back.indexOf("/ma/")===0?'<a class="btn a" href="'+E(back)+'">案件に戻る</a> ':'')+'<a class="btn o" href="/ma/">案件を探す</a>';scrollTo(0,0)}})();
+</script></body></html>

@@ -14,6 +14,7 @@
 .idx-chip{background:#fff;padding:3px 8px;font-size:.62rem;display:flex;align-items:center;gap:4px;border:1px solid var(--gray-200)}.idx-label{color:var(--gray-400);font-size:.55rem;letter-spacing:.5px}.idx-val{font-family:var(--font-display);font-weight:600;color:var(--charcoal)}.idx-up{color:#16a34a}.idx-down{color:#dc2626}
 .mci-ind{padding:.8rem 1rem;background:var(--warm-white);text-align:left;border:1px solid var(--gray-200)}.mci-ind-label{font-size:.58rem;color:var(--gray-500);letter-spacing:.5px;text-transform:uppercase}.mci-ind-wt{font-size:.52rem;color:var(--gray-400);margin-top:1px;margin-bottom:.4rem}.mci-ind-val{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--black);margin-top:2px}.mci-ind-chg{font-size:.6rem;margin-top:2px;font-weight:600}
 .mci-struct-row{background:var(--warm-white);padding:5px 8px;text-align:center;border-radius:2px;border:1px solid var(--gray-200)}.mci-struct-name{display:block;font-size:.5rem;color:var(--gray-500);letter-spacing:1px}.mci-struct-val{display:block;font-family:var(--font-display);font-size:.78rem;font-weight:700;color:var(--black);margin-top:1px}.mci-struct-pct{display:block;font-size:.52rem;font-weight:600;margin-top:1px}</style>
+<link rel="stylesheet" href="/css/fonts.css?v=20261217a">
 </head>
 <body>
     <header id="siteHeader">
@@ -1541,10 +1542,11 @@
             w.document.close();
         }
     </script>
+<script src="/js/export-gate.js"></script>
 <script src="../js/auth.js"></script>
     <script src="../js/plan-gate.js"></script>
-<script>requireAuth();handlePaymentSuccess();</script>
-<script>document.addEventListener('DOMContentLoaded',function(){var tid='service-development';if(!hasValidTicket(tid)){document.getElementById('payGate').classList.add('show')}document.getElementById('btnPay').addEventListener('click',function(){startPayment(tid)})});</script>
+<script>document.body.classList.add('auth-ready');if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});handlePaymentSuccess();</script>
+
 <script>
 /* listing prefill (additive, non-invasive): reads ?pref=&landMode=&land_price= or sessionStorage,
    sets matching fields and calls recalcAll(). No params -> unchanged behavior. */

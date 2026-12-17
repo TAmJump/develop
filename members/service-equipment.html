@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="../css/corporate.css">
     <link rel="stylesheet" href="../css/tools.css">
 <style>.pay-gate{display:none;position:fixed;inset:0;z-index:2000;background:rgba(12,12,12,.92);backdrop-filter:blur(8px);align-items:center;justify-content:center}.pay-gate.show{display:flex}.pay-gate-card{background:#fff;padding:48px 40px;max-width:400px;width:90%;text-align:center}.pay-gate-card h2{font-family:var(--font-serif);font-size:1.3rem;font-weight:400;margin:0 0 12px;color:var(--black)}.pay-gate-card p{font-size:13px;color:var(--gray-500);font-weight:300;line-height:1.8;margin:0 0 24px}.pay-gate-card .price{font-family:var(--font-display);font-size:42px;font-weight:600;color:var(--primary);margin:16px 0 4px}.pay-gate-card .unit{font-size:12px;color:var(--gray-400);margin-bottom:24px}.pay-gate-card .btn-pay{display:block;width:100%;padding:14px;font-size:13px;font-weight:700;letter-spacing:1px;border:none;background:var(--charcoal);color:#fff;cursor:pointer;transition:background .3s}.pay-gate-card .btn-pay:hover{background:var(--primary)}.pay-gate-card .btn-back{display:inline-block;margin-top:12px;font-size:12px;color:var(--gray-400);text-decoration:none;border-bottom:1px solid var(--gray-300)}.pay-gate-card .btn-back:hover{color:var(--primary)}</style>
+<link rel="stylesheet" href="/css/fonts.css?v=20261217a">
 </head>
 <body>
     <header id="siteHeader">
@@ -918,10 +919,11 @@ td.sub-tot{font-size:8.5px;color:#555}
     </script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="/js/export-gate.js"></script>
 <script src="../js/auth.js"></script>
     <script src="../js/plan-gate.js"></script>
-<script>requireAuth();handlePaymentSuccess();</script>
-<script>document.addEventListener('DOMContentLoaded',function(){var tid='service-equipment';if(!hasValidTicket(tid)){document.getElementById('payGate').classList.add('show')}document.getElementById('btnPay').addEventListener('click',function(){startPayment(tid)})});</script>
+<script>document.body.classList.add('auth-ready');if(typeof onAuthReady==='function')onAuthReady(function(u){if(typeof updateAuthUI==='function')updateAuthUI(u)});handlePaymentSuccess();</script>
+
 <script src="/js/admin-bar.js"></script>
 </body>
 </html>

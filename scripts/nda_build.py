@@ -157,6 +157,8 @@ def build(src_dir, only):
         out = os.path.join(ROOT, "listings", L)
         os.makedirs(out, exist_ok=True)
         public, full, master = lockver(public), lockver(full), lockver(master)
+        fl = '<link rel="stylesheet" href="/css/fonts.css?v=20261217a">\n'
+        public, full, master = [x if "css/fonts.css" in x else x.replace("</head>", fl + "</head>", 1) for x in (public, full, master)]
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(public)
         open(os.path.join(out, "full.enc"), "wb").write(encrypt(L, full))
         open(os.path.join(out, "master.enc"), "wb").write(encrypt("m:" + L, master))
