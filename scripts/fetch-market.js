@@ -1,189 +1,172 @@
 #!/usr/bin/env node
 /**
- * MCI Market Data Fetcher
- * GitHub Actions で毎日実行 → data/latest.json を更新
+ * MCI Market Data Fetcher（GitHub Actions で毎日実行 → data/latest.json を更新）
  *
- * Yahoo Finance API (public, no key required) を使用
- * Symbols:
- *   ^N225      = 日経平均
- *   USDJPY=X   = ドル円
- *   BZ=F       = Brent原油先物
- *   HG=F       = 銅先物 (USD/lb)
- *   ^TNX       = 米10Y (JGB10Y代替)
- *   CNYJPY=X   = 人民元/円
- *   NUE        = Nucor(鉄鋼株・HRC代替)
- *   LB=F       = 木材先物
+ * 基準値（2022年4月1日）は「いま使っている取得元と同じもの」から取る。
+ * 取得元が変わったとき（代替に切り替わったとき）は、その取得元で基準値を取り直す。
+ *
+ *   nikkei : ^N225（日経平均）
+ *   usdjpy : USDJPY=X
+ *   brent  : BZ=F（ブレント原油先物）
+ *   copper : HG=F（銅先物 USD/lb）
+ *   cnyJpy : CNYJPY=X
+ *   steel  : HRC=F（米国 熱延コイル先物 USD/t）→ 取れなければ NUE（鉄鋼株）
+ *   lumber : LBR=F（木材先物）→ LB=F → WOOD（木材ETF）
+ *   jgb10y : 財務省「国債金利情報」10年（日本国債）→ 取れなければ前日の値を維持
  */
-
-const fs   = require('fs');
+const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-// ── 主要シンボル ──────────────────────────────────────────
-const SYMBOLS = {
-  nikkei: '%5EN225',
-  usdjpy: 'USDJPY%3DX',
-  brent:  'BZ%3DF',
-  copper: 'HG%3DF',
-  jgb10y: '%5ETNX',      // 米10Y（JGB10Y代替）
-  cnyJpy: 'CNYJPY%3DX',  // 人民元/円
-  steel:  'NUE',          // Nucor（鉄鋼株・HRC先物代替）
-  lumber: 'LB%3DF',       // 木材先物
+const BASE_DATE = '2022-04-01';
+const SRC = {
+  nikkei: ['%5EN225'],
+  usdjpy: ['USDJPY%3DX'],
+  brent: ['BZ%3DF'],
+  copper: ['HG%3DF'],
+  cnyJpy: ['CNYJPY%3DX'],
+  steel: ['HRC%3DF', 'NUE'],
+  lumber: ['LBR%3DF', 'LB%3DF', 'WOOD'],
 };
+const WEIGHTS = { usdjpy: 0.27, copper: 0.18, steel: 0.15, brent: 0.12, nikkei: 0.10, lumber: 0.08, cnyJpy: 0.06, jgb10y: 0.04 };
 
-// ── フォールバックシンボル（主要が失敗した場合） ─────────
-const FALLBACK_SYMBOLS = {
-  jgb10y: '%5EIRXX',   // Japan 10Y（取れれば優先）
-  steel:  'STLD',       // Steel Dynamics（Nucor失敗時）
-  lumber: 'WOOD',       // iShares木材ETF（先物失敗時）
-  cnyJpy: 'CNY%3DX',   // 人民元USD建て（変換計算）
-};
-
-function fetchJSON(url) {
+function get(url, asText) {
   return new Promise((resolve, reject) => {
-    // query1 と query2 を両方試す
-    const req = https.get(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        'Accept': 'application/json',
-      }
-    }, (res) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', Accept: asText ? 'text/csv,*/*' : 'application/json' } }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) { res.resume(); return resolve(get(new URL(res.headers.location, url).toString(), asText)); }
       let data = '';
-      res.on('data', chunk => data += chunk);
+      res.setEncoding('utf8');
+      res.on('data', (c) => (data += c));
       res.on('end', () => {
-        try { resolve(JSON.parse(data)); }
-        catch (e) { reject(new Error(`JSON parse: ${e.message}`)); }
+        if (res.statusCode !== 200) return reject(new Error('HTTP ' + res.statusCode));
+        if (asText) return resolve(data);
+        try { resolve(JSON.parse(data)); } catch (e) { reject(new Error('JSON parse: ' + e.message)); }
       });
     });
     req.on('error', reject);
-    req.setTimeout(15000, () => { req.destroy(); reject(new Error('timeout')); });
+    req.setTimeout(20000, () => { req.destroy(); reject(new Error('timeout')); });
   });
 }
 
-async function getQuote(symbol, fallback = null) {
-  const endpoints = [
-    `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=35d`,
-    `https://query2.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=35d`,
-  ];
-
-  for (const url of endpoints) {
+async function chart(symbol, query) {
+  for (const host of ['query1', 'query2']) {
     try {
-      const data = await fetchJSON(url);
-      const result = data?.chart?.result?.[0];
-      if (!result) continue;
-
-      const meta   = result.meta;
-      const closes = result.indicators?.quote?.[0]?.close || [];
-      const timestamps = result.timestamp || [];
-
-      const lastClose = meta.regularMarketPrice || meta.previousClose;
-      if (!lastClose) continue;
-
-      const history = [];
-      for (let i = 0; i < timestamps.length; i++) {
-        if (closes[i] != null) {
-          const d = new Date(timestamps[i] * 1000);
-          history.push({
-            date:  d.toISOString().slice(0, 10),
-            value: Math.round(closes[i] * 1000) / 1000,
-          });
-        }
-      }
-      return { current: lastClose, history };
-    } catch (e) {
-      // 次のエンドポイントを試す
-    }
+      const d = await get(`https://${host}.finance.yahoo.com/v8/finance/chart/${symbol}?${query}`);
+      const r = d?.chart?.result?.[0];
+      if (!r) continue;
+      const closes = r.indicators?.quote?.[0]?.close || [], ts = r.timestamp || [];
+      const hist = [];
+      for (let i = 0; i < ts.length; i++) if (closes[i] != null) hist.push({ date: new Date(ts[i] * 1000).toISOString().slice(0, 10), value: Math.round(closes[i] * 1000) / 1000 });
+      return { current: r.meta?.regularMarketPrice ?? (hist.length ? hist[hist.length - 1].value : null), hist };
+    } catch (_) {}
   }
-
-  // フォールバックシンボルを試す
-  if (fallback) {
-    console.log(`    ↪ trying fallback: ${fallback}`);
-    return getQuote(fallback);
-  }
-
   return null;
 }
 
-async function main() {
-  console.log('📊 MCI Market Data Fetch (8 indicators)');
-  console.log('=========================================');
-
-  const dataDir = path.join(__dirname, '..', 'data');
-  const outPath = path.join(dataDir, 'latest.json');
-
-  let existing = {};
-  try { existing = JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch {}
-
-  const baseValues = existing.baseValues || {
-    nikkei: 27500, usdjpy: 131.0, brent: 95.0, copper: 4.30,
-    jgb10y: 0.20,  cnyJpy: 19.5,  steel:  42.0, lumber: 450.0,
-  };
-
-  const results   = {};
-  const history30d = {};
-  const statusLog  = {};
-
-  for (const [key, symbol] of Object.entries(SYMBOLS)) {
-    console.log(`  Fetching ${key} (${symbol})...`);
-    const fallback = FALLBACK_SYMBOLS[key] || null;
-    const q = await getQuote(symbol, fallback);
-
-    if (q && q.current) {
-      results[key]    = Math.round(q.current * 1000) / 1000;
-      history30d[key] = q.history;
-      statusLog[key]  = 'live';
-      console.log(`    ✅ ${key} = ${results[key]}`);
-    } else {
-      results[key]    = existing.currentValues?.[key] || baseValues[key];
-      history30d[key] = existing.history30d?.map(d => ({ date: d.date, value: d[key] })).filter(Boolean) || [];
-      statusLog[key]  = 'fallback';
-      console.log(`    ⚠  ${key} = ${results[key]} (fallback/maintained)`);
-    }
-  }
-
-  // 30日分の統合履歴
-  const allDates = new Set();
-  Object.values(history30d).forEach(arr => arr.forEach(d => allDates.add(d.date)));
-  const sortedDates = [...allDates].sort().slice(-30);
-
-  const mergedHistory = sortedDates.map(date => {
-    const entry = { date };
-    for (const key of Object.keys(SYMBOLS)) {
-      const found = history30d[key]?.find(d => d.date === date);
-      entry[key] = found ? found.value : (results[key] || baseValues[key]);
-    }
-    return entry;
-  });
-
-  // MCI計算
-  const weights = {
-    usdjpy: 0.27, copper: 0.18, steel:  0.15, brent:  0.12,
-    nikkei: 0.10, lumber: 0.08, cnyJpy: 0.06, jgb10y: 0.04,
-  };
-  let mci = 0;
-  for (const [k, w] of Object.entries(weights)) {
-    mci += w * (results[k] / baseValues[k]);
-  }
-
-  const output = {
-    baseDate:      existing.baseDate || '2022-04-01',
-    fetchDate:     new Date().toISOString().slice(0, 10),
-    fetchTime:     new Date().toISOString(),
-    baseValues,
-    currentValues: results,
-    history30d:    mergedHistory,
-    mci:           Math.round(mci * 10000) / 10000,
-    weights,
-    statusLog,
-  };
-
-  if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
-  fs.writeFileSync(outPath, JSON.stringify(output, null, 2), 'utf8');
-
-  console.log('=========================================');
-  console.log(`✅ MCI = ${mci.toFixed(4)} (${((mci - 1) * 100).toFixed(1)}%)`);
-  console.log(`📊 Status: ${Object.entries(statusLog).map(([k,v]) => `${k}:${v}`).join(' | ')}`);
-  console.log(`📁 Saved → ${outPath}`);
+async function baseOf(symbol) {
+  const p1 = Math.floor(new Date(BASE_DATE + 'T00:00:00Z').getTime() / 1000) - 10 * 86400;
+  const p2 = p1 + 20 * 86400;
+  const c = await chart(symbol, `period1=${p1}&period2=${p2}&interval=1d`);
+  if (!c || !c.hist.length) return null;
+  const on = c.hist.filter((h) => h.date <= BASE_DATE);
+  return (on.length ? on[on.length - 1] : c.hist[0]).value;
 }
 
-main().catch(e => { console.error('❌ Fatal:', e); process.exit(1); });
+// 財務省 国債金利情報（英語版CSV）: Date,1Y,...,10Y,...
+function parseMof(text) {
+  const out = [];
+  const lines = text.split(/\r?\n/);
+  let col = -1;
+  for (const line of lines) {
+    const c = line.split(',');
+    if (col < 0) { const i = c.findIndex((x) => x.trim() === '10Y'); if (i >= 0) col = i; continue; }
+    const m = (c[0] || '').trim().match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
+    const v = parseFloat(c[col]);
+    if (m && isFinite(v)) out.push({ date: `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`, value: v });
+  }
+  return out;
+}
+async function jgb() {
+  const base = 'https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/';
+  let rows = [];
+  for (const u of [base + 'jgbcme.csv', base + 'historical/jgbcme_all.csv']) {
+    try { rows = rows.concat(parseMof(await get(u, true))); } catch (e) { console.log('    MOF', u, e.message); }
+  }
+  if (!rows.length) return null;
+  const by = new Map(rows.map((r) => [r.date, r.value]));
+  const hist = [...by.entries()].map(([date, value]) => ({ date, value })).sort((a, b) => a.date.localeCompare(b.date));
+  const on = hist.filter((h) => h.date <= BASE_DATE);
+  return { current: hist[hist.length - 1].value, hist: hist.slice(-60), base: on.length ? on[on.length - 1].value : null };
+}
+
+function mciV2(cur, base) {
+  const cap = (x, c) => Math.max(1 - c, Math.min(1 + c, x));
+  let s = 0;
+  for (const [k, w] of Object.entries(WEIGHTS)) {
+    const raw = k === 'jgb10y' ? 1 + (cur[k] - base[k]) * 0.05 : cur[k] / base[k];
+    s += (cap(raw, 0.6) - 1) * w;
+  }
+  return cap(1 + s, 0.35);
+}
+
+async function main() {
+  const outPath = path.join(__dirname, '..', 'data', 'latest.json');
+  let ex = {};
+  try { ex = JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch {}
+  const exSym = ex.sources || {};
+  const baseValues = {}, sources = {}, current = {}, hist = {}, status = {};
+
+  for (const [k, list] of Object.entries(SRC)) {
+    let got = null, sym = null;
+    for (const s of list) { const c = await chart(s, 'interval=1d&range=45d'); if (c && c.current != null) { got = c; sym = s; break; } }
+    if (!got) {
+      current[k] = ex.currentValues?.[k]; hist[k] = []; sources[k] = exSym[k] || null; baseValues[k] = ex.baseValues?.[k]; status[k] = 'kept';
+      console.log(`  ${k}: kept ${current[k]}`); continue;
+    }
+    let b = (exSym[k] === sym && ex.baseValues?.[k]) ? ex.baseValues[k] : await baseOf(sym);
+    if (b == null) { console.log(`  ${k}: no base for ${sym}`); b = ex.baseValues?.[k]; }
+    current[k] = got.current; hist[k] = got.hist; sources[k] = sym; baseValues[k] = b; status[k] = sym === list[0] ? 'live' : 'fallback';
+    console.log(`  ${k}: ${got.current} (${decodeURIComponent(sym)}, base ${b})`);
+  }
+
+  const j = await jgb();
+  if (j) { current.jgb10y = j.current; hist.jgb10y = j.hist; sources.jgb10y = 'MOF-JGB10Y'; baseValues.jgb10y = j.base ?? (exSym.jgb10y === 'MOF-JGB10Y' ? ex.baseValues?.jgb10y : null); status.jgb10y = 'live'; }
+  else { current.jgb10y = exSym.jgb10y === 'MOF-JGB10Y' ? ex.currentValues?.jgb10y : null; hist.jgb10y = []; sources.jgb10y = exSym.jgb10y === 'MOF-JGB10Y' ? 'MOF-JGB10Y' : null; baseValues.jgb10y = exSym.jgb10y === 'MOF-JGB10Y' ? ex.baseValues?.jgb10y : null; status.jgb10y = 'kept'; }
+  console.log(`  jgb10y: ${current.jgb10y} (base ${baseValues.jgb10y})`);
+
+  const keys = Object.keys(WEIGHTS);
+  const missing = keys.filter((k) => current[k] == null || baseValues[k] == null);
+  if (missing.length) {
+    console.log('❌ 取得できない指標があるため、前回のデータを維持:', missing.join(', '));
+    process.exit(0);
+  }
+
+  // 直近30営業日の統合履歴（欠けた日は直前の値で埋める）
+  const dates = [...new Set(keys.flatMap((k) => (hist[k] || []).map((h) => h.date)))].sort().slice(-30);
+  const last = {};
+  const merged = dates.map((date) => {
+    const e = { date };
+    for (const k of keys) {
+      const f = (hist[k] || []).filter((h) => h.date <= date);
+      const v = f.length ? f[f.length - 1].value : (last[k] ?? current[k]);
+      e[k] = v; last[k] = v;
+    }
+    return e;
+  });
+
+  const output = {
+    baseDate: BASE_DATE,
+    fetchDate: new Date().toISOString().slice(0, 10),
+    fetchTime: new Date().toISOString(),
+    baseValues, sources,
+    currentValues: current,
+    history30d: merged,
+    mci: Math.round(mciV2(current, baseValues) * 10000) / 10000,
+    weights: WEIGHTS,
+    statusLog: status,
+  };
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2), 'utf8');
+  console.log(`✅ MCI = ${output.mci}`);
+}
+main().catch((e) => { console.error('❌ Fatal:', e); process.exit(1); });

@@ -79,7 +79,7 @@ document.getElementById('mciD').textContent=' 更新 '+m.date;
 document.getElementById('mciS').innerHTML=MCI.spark(m.hist.map(function(h){return h.mci}),300,60,'#ff500b');
 var c='';Object.keys(m.st).forEach(function(k){var q=(m.st[k]-1)*100;c+='<span class="chip">'+k+' <b class="'+(q>=0?'up':'dn')+'">'+(q>=0?'+':'')+q.toFixed(1)+'%</b></span>'});document.getElementById('mciC').innerHTML=c;}).catch(function(){});
 </script><script>
-MCI.load().then(function(m){var L=MCI.LABEL,B=MCI.CFG.base,W=MCI.CFG.w,h='';
+MCI.load().then(function(m){var L=m.label,B=MCI.CFG.base,W=MCI.CFG.w,h='';
 var order=Object.keys(W).sort(function(a,b){return W[b]-W[a]});
 order.forEach(function(k,i){var cur=m.cur[k],r=m.used[k],q=(r-1)*100,lvl=i<3?'大':i<6?'中':'小';
 var sp=MCI.spark(m.hist.map(function(x){return x.v[k]}),200,34,'#111');

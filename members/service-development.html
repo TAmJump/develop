@@ -598,6 +598,7 @@
                 const resp = await fetch(`../data/latest.json?ts=${ts}`);
                 if(!resp.ok) throw new Error('fetch failed');
                 const d = await resp.json();
+                if(d.sources && d.baseValues && Object.keys(MARKET_CONFIG.baseValues).every(k=>d.baseValues[k]!=null)) MARKET_CONFIG.baseValues = {...MARKET_CONFIG.baseValues, ...d.baseValues};
                 if(d.currentValues) marketData.current = d.currentValues;
                 if(d.history30d) marketData.history30d = d.history30d;
                 if(d.fetchDate) marketData.fetchDate = d.fetchDate;

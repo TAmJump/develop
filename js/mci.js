@@ -17,28 +17,36 @@
     usdjpy: ["ドル円", "円/ドル"], copper: ["銅", "ドル/ポンド"], steel: ["鉄鋼（代替指標）", ""], brent: ["原油（ブレント）", "ドル/バレル"],
     nikkei: ["日経平均", "円"], lumber: ["木材（代替指標）", ""], cnyJpy: ["人民元／円", "円/元"], jgb10y: ["金利（米10年債）", "%"]
   };
-  function ratios(v) {
-    var r = {}, raw = {};
+  function ratios(v, B) {
+    B = B || CFG.base; var r = {}, raw = {};
     for (var k in CFG.base) {
-      var x = k === "jgb10y" ? 1 + ((v[k] != null ? v[k] : CFG.base[k]) - CFG.base[k]) * 0.05 : (v[k] || CFG.base[k]) / CFG.base[k];
+      var x = k === "jgb10y" ? 1 + ((v[k] != null ? v[k] : B[k]) - B[k]) * 0.05 : (v[k] || B[k]) / B[k];
       raw[k] = x; r[k] = Math.max(1 - CFG.perCap, Math.min(1 + CFG.perCap, x));
     }
     return { r: r, raw: raw };
   }
   function idx(r, w) { var s = 0; for (var k in w) s += ((r[k] || 1) - 1) * w[k]; return 1 + s; }
   function cap(x) { return Math.max(1 - CFG.cap, Math.min(1 + CFG.cap, x)); }
-  function calc(v) {
-    var q = ratios(v), m = idx(q.r, CFG.mep), out = { mci: cap(idx(q.r, CFG.w)), mep: cap(m), st: {}, ratio: q.raw };
+  function calc(v, B) {
+    var q = ratios(v, B), m = idx(q.r, CFG.mep), out = { mci: cap(idx(q.r, CFG.w)), mep: cap(m), st: {}, ratio: q.raw };
     for (var s in CFG.st) { var b = idx(q.r, CFG.st[s]); out.st[s] = cap((1 - CFG.mepRatio) * b + CFG.mepRatio * m); }
     return out;
   }
+  var SRCL = {
+    "HRC%3DF": ["鉄鋼（熱延コイル先物）", "ドル/t"], "NUE": ["鉄鋼（米鉄鋼株・代替）", "ドル"],
+    "LBR%3DF": ["木材（先物）", "ドル"], "LB%3DF": ["木材（先物）", "ドル"], "WOOD": ["木材（ETF・代替）", "ドル"],
+    "MOF-JGB10Y": ["長期金利（日本10年国債）", "%"]
+  };
   window.MCI = {
     CFG: CFG, LABEL: LABEL, calc: calc,
     load: function () {
       return fetch("/data/latest.json?ts=" + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (d) {
-        var cur = d.currentValues || {}, res = calc(cur);
-        res.date = d.fetchDate; res.cur = cur;
-        res.hist = (d.history30d || []).map(function (h) { return { date: h.date, mci: calc(h).mci, v: h }; });
+        var cur = d.currentValues || {}, B = null;
+        if (d.sources && d.baseValues && Object.keys(CFG.base).every(function (k) { return d.baseValues[k] != null; })) B = d.baseValues;
+        var res = calc(cur, B);
+        res.date = d.fetchDate; res.cur = cur; res.base = B || CFG.base;
+        res.label = {}; Object.keys(LABEL).forEach(function (k) { res.label[k] = (d.sources && SRCL[d.sources[k]]) || LABEL[k]; });
+        res.hist = (d.history30d || []).map(function (h) { return { date: h.date, mci: calc(h, B).mci, v: h }; });
         return res;
       });
     },
