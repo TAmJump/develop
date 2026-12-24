@@ -1,7 +1,7 @@
 {
   "baseDate": "2022-04-01",
-  "fetchDate": "2026-12-23",
-  "fetchTime": "2026-12-23T01:56:15.599Z",
+  "fetchDate": "2026-12-24",
+  "fetchTime": "2026-12-24T02:10:40.325Z",
   "baseValues": {
     "nikkei": 27665.98,
     "usdjpy": 121.756,
@@ -23,27 +23,16 @@
     "jgb10y": "MOF-JGB10Y"
   },
   "currentValues": {
-    "nikkei": 60424.19,
-    "usdjpy": 161.679,
-    "brent": 91.08,
-    "copper": 5.472,
-    "cnyJpy": 24.086,
-    "steel": 1488,
-    "lumber": 535,
-    "jgb10y": 2.754
+    "nikkei": 60548.07,
+    "usdjpy": 161.741,
+    "brent": 88.31,
+    "copper": 5.502,
+    "cnyJpy": 24.154,
+    "steel": 1493,
+    "lumber": 526.5,
+    "jgb10y": 2.774
   },
   "history30d": [
-    {
-      "date": "2026-11-12",
-      "usdjpy": 159.734,
-      "copper": 6.182,
-      "steel": 1352,
-      "brent": 95.82,
-      "nikkei": 60819.359,
-      "lumber": 491.5,
-      "cnyJpy": 23.948,
-      "jgb10y": 2.841
-    },
     {
       "date": "2026-11-13",
       "usdjpy": 159.875,
@@ -345,26 +334,37 @@
       "date": "2026-12-22",
       "usdjpy": 161.692,
       "copper": 5.389,
-      "steel": 1488,
-      "brent": 90.61,
-      "nikkei": 61438.762,
+      "steel": 1414,
+      "brent": 93.9,
+      "nikkei": 61013.602,
       "lumber": 535,
       "cnyJpy": 24.11,
       "jgb10y": 2.754
     },
     {
       "date": "2026-12-23",
-      "usdjpy": 161.679,
-      "copper": 5.472,
-      "steel": 1488,
-      "brent": 91.08,
-      "nikkei": 60424.191,
-      "lumber": 535,
-      "cnyJpy": 24.086,
-      "jgb10y": 2.754
+      "usdjpy": 161.609,
+      "copper": 5.411,
+      "steel": 1493,
+      "brent": 90.65,
+      "nikkei": 61013.602,
+      "lumber": 526.5,
+      "cnyJpy": 24.097,
+      "jgb10y": 2.774
+    },
+    {
+      "date": "2026-12-24",
+      "usdjpy": 161.741,
+      "copper": 5.502,
+      "steel": 1493,
+      "brent": 88.31,
+      "nikkei": 60548.07,
+      "lumber": 526.5,
+      "cnyJpy": 24.154,
+      "jgb10y": 2.774
     }
   ],
-  "mci": 1.1434,
+  "mci": 1.1416,
   "weights": {
     "usdjpy": 0.27,
     "copper": 0.18,
