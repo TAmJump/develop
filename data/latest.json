@@ -1,7 +1,7 @@
 {
   "baseDate": "2022-04-01",
-  "fetchDate": "2026-12-24",
-  "fetchTime": "2026-12-24T02:10:40.325Z",
+  "fetchDate": "2026-12-25",
+  "fetchTime": "2026-12-25T02:05:52.164Z",
   "baseValues": {
     "nikkei": 27665.98,
     "usdjpy": 121.756,
@@ -23,27 +23,16 @@
     "jgb10y": "MOF-JGB10Y"
   },
   "currentValues": {
-    "nikkei": 60548.07,
-    "usdjpy": 161.741,
-    "brent": 88.31,
-    "copper": 5.502,
-    "cnyJpy": 24.154,
-    "steel": 1493,
-    "lumber": 526.5,
+    "nikkei": 60423.54,
+    "usdjpy": 161.884,
+    "brent": 88.22,
+    "copper": 5.5135,
+    "cnyJpy": 24.209,
+    "steel": 1466,
+    "lumber": 526,
     "jgb10y": 2.774
   },
   "history30d": [
-    {
-      "date": "2026-11-13",
-      "usdjpy": 159.875,
-      "copper": 6.08,
-      "steel": 1353,
-      "brent": 95.84,
-      "nikkei": 61142.352,
-      "lumber": 490,
-      "cnyJpy": 23.967,
-      "jgb10y": 2.899
-    },
     {
       "date": "2026-11-16",
       "usdjpy": 159.78,
@@ -345,26 +334,37 @@
       "date": "2026-12-23",
       "usdjpy": 161.609,
       "copper": 5.411,
-      "steel": 1493,
+      "steel": 1416,
       "brent": 90.65,
-      "nikkei": 61013.602,
-      "lumber": 526.5,
+      "nikkei": 60196.629,
+      "lumber": 527.5,
       "cnyJpy": 24.097,
       "jgb10y": 2.774
     },
     {
       "date": "2026-12-24",
-      "usdjpy": 161.741,
-      "copper": 5.502,
-      "steel": 1493,
-      "brent": 88.31,
-      "nikkei": 60548.07,
-      "lumber": 526.5,
-      "cnyJpy": 24.154,
+      "usdjpy": 161.809,
+      "copper": 5.514,
+      "steel": 1466,
+      "brent": 88.22,
+      "nikkei": 60196.629,
+      "lumber": 526,
+      "cnyJpy": 24.128,
+      "jgb10y": 2.774
+    },
+    {
+      "date": "2026-12-25",
+      "usdjpy": 161.884,
+      "copper": 5.514,
+      "steel": 1466,
+      "brent": 88.22,
+      "nikkei": 60423.539,
+      "lumber": 526,
+      "cnyJpy": 24.209,
       "jgb10y": 2.774
     }
   ],
-  "mci": 1.1416,
+  "mci": 1.1397,
   "weights": {
     "usdjpy": 0.27,
     "copper": 0.18,
